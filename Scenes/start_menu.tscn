@@ -1,48 +1,195 @@
 [gd_scene format=3 uid="uid://0skll35j36f4"]
 
 [ext_resource type="Script" uid="uid://bfdmsvpnbbaoo" path="res://start_menu.gd" id="1_jgtwh"]
-[ext_resource type="Texture2D" uid="uid://cnvcnmfbnqf0j" path="res://Assets/CoinPlayers.png" id="2_m6uer"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/ShopBG.png" id="2_bg"]
+[ext_resource type="Resource" path="res://Resources/Coins/penny.tres" id="3_penny"]
+[ext_resource type="Resource" path="res://Resources/Coins/dime.tres" id="4_dime"]
+[ext_resource type="Resource" path="res://Resources/Coins/doubloon.tres" id="5_doubloon"]
+[ext_resource type="Resource" path="res://Resources/Coins/lucky_cat.tres" id="6_cat"]
+[ext_resource type="Resource" path="res://Resources/Coins/clover.tres" id="7_clover"]
+[ext_resource type="Resource" path="res://Resources/Coins/cursed.tres" id="8_cursed"]
 
-[node name="StartMenu" type="Node2D" unique_id=235140335]
-script = ExtResource("1_jgtwh")
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_bg"]
+bg_color = Color(0, 0, 0, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1743403493]
-position = Vector2(62, 59)
-texture = ExtResource("2_m6uer")
-hframes = 5
+[sub_resource type="StyleBoxFlat" id="StyleBox_speed"]
+bg_color = Color(0.35, 0.75, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
-[node name="Control" type="Control" parent="." unique_id=751919536]
+[sub_resource type="StyleBoxFlat" id="StyleBox_size"]
+bg_color = Color(1, 0.6, 0.25, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_luck"]
+bg_color = Color(0.4, 0.95, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="StartMenu" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jgtwh")
+coins = Array[Resource]([ExtResource("3_penny"), ExtResource("4_dime"), ExtResource("5_doubloon"), ExtResource("6_cat"), ExtResource("7_clover"), ExtResource("8_cursed")])
 
-[node name="Label" type="Label" parent="Control" unique_id=1159312666]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Choose your coin"
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="NextButton" type="Button" parent="Control" unique_id=1115704241]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 44.0
-offset_right = 145.0
-offset_bottom = 75.0
-text = "Next
-"
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)
 
-[node name="ChooseButton" type="Button" parent="Control" unique_id=755378020]
-layout_mode = 0
-offset_left = 28.0
-offset_top = 90.0
-offset_right = 93.0
-offset_bottom = 121.0
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.08, 0.05, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 48
+text = "Choose Your Coin"
+horizontal_alignment = 1
+
+[node name="Picker" type="HBoxContainer" parent="Center/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 32
+
+[node name="PrevButton" type="Button" parent="Center/VBox/Picker"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+text = "<"
+
+[node name="Coin" type="TextureRect" parent="Center/VBox/Picker"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NextButton" type="Button" parent="Center/VBox/Picker"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+text = ">"
+
+[node name="Name" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = "Copper Penny"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Reliable all-rounder."
+horizontal_alignment = 1
+
+[node name="Stats" type="GridContainer" parent="Center/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="SpeedLabel" type="Label" parent="Center/VBox/Stats"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Speed"
+
+[node name="SpeedBar" type="ProgressBar" parent="Center/VBox/Stats"]
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBox_bar_bg")
+theme_override_styles/fill = SubResource("StyleBox_speed")
+value = 50.0
+show_percentage = false
+
+[node name="SizeLabel" type="Label" parent="Center/VBox/Stats"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Size"
+
+[node name="SizeBar" type="ProgressBar" parent="Center/VBox/Stats"]
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBox_bar_bg")
+theme_override_styles/fill = SubResource("StyleBox_size")
+value = 50.0
+show_percentage = false
+
+[node name="LuckLabel" type="Label" parent="Center/VBox/Stats"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Luck"
+
+[node name="LuckBar" type="ProgressBar" parent="Center/VBox/Stats"]
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBox_bar_bg")
+theme_override_styles/fill = SubResource("StyleBox_luck")
+value = 50.0
+show_percentage = false
+
+[node name="ChooseButton" type="Button" parent="Center/VBox"]
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
 text = "Choose"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=694043915]
-position = Vector2(63, 60)
-zoom = Vector2(4, 4)
-
-[connection signal="pressed" from="Control/NextButton" to="." method="_on_next_button_pressed"]
-[connection signal="pressed" from="Control/ChooseButton" to="." method="_on_choose_button_pressed"]

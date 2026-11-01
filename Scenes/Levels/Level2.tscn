@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://djy8s3hpxhhhx"]
 
+[ext_resource type="PackedScene" path="res://Scenes/prize_amount.tscn" id="20_amount"]
 [ext_resource type="Script" uid="uid://da40bhlvrpka3" path="res://Scripts/scratch_circle.gd" id="1_f8qf7"]
 [ext_resource type="Script" uid="uid://b5l117cc527ti" path="res://Scripts/line_2d.gd" id="3_d1swa"]
 [ext_resource type="Shader" uid="uid://cebiykxmiv0wa" path="res://Shaders/scratch_background.gdshader" id="4_ipaot"]
@@ -37,6 +38,7 @@ antialiased = true
 script = ExtResource("3_d1swa")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1396663698]
+process_callback = 0
 zoom = Vector2(0.8, 0.8)
 
 [node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=837175749]
@@ -44,6 +46,8 @@ material = SubResource("ShaderMaterial_bg")
 texture = ExtResource("5_lmdar")
 
 [node name="Prizes" type="Node2D" parent="." unique_id=1571220427]
+
+[node name="PrizeAmount" parent="Prizes" unique_id=1999000111 instance=ExtResource("20_amount")]
 
 [node name="Prize" parent="Prizes" unique_id=1504527797 instance=ExtResource("5_ao4h1")]
 position = Vector2(-178, -34)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/card_type.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+display_name = "Tutorial"
+description = "Practice card"
+price = 0
+prize_min = 10
+prize_max = 10
+level_scene = "res://Scenes/Levels/Tutorial.tscn"

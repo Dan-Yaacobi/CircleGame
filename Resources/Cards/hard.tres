@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/card_type.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/CardHard.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_card")
+display_name = "Hard"
+description = "3 fast prizes, 6 skulls"
+price = 20
+prize_min = 25
+prize_max = 120
+icon = ExtResource("2_icon")
+color = Color(1, 0.35, 0.4, 1)
+level_scene = "res://Scenes/Levels/CardHard.tscn"

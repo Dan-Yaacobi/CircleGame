@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bgd17obmbakgs"]
 
+[ext_resource type="PackedScene" path="res://Scenes/prize_amount.tscn" id="20_amount"]
 [ext_resource type="Script" uid="uid://da40bhlvrpka3" path="res://Scripts/scratch_circle.gd" id="1_ysn8j"]
 [ext_resource type="Texture2D" uid="uid://crao27ycj27ir" path="res://Assets/Backgrounds/PirateBG.png" id="2_6ll4n"]
 [ext_resource type="PackedScene" uid="uid://djy8s3hpxhhhx" path="res://Scenes/Levels/Level2.tscn" id="3_8h4de"]
@@ -84,6 +85,7 @@ antialiased = true
 script = ExtResource("3_kylad")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1396663698]
+process_callback = 0
 zoom = Vector2(0.9, 0.9)
 
 [node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=837175749]
@@ -91,6 +93,8 @@ material = SubResource("ShaderMaterial_bg")
 texture = ExtResource("2_6ll4n")
 
 [node name="Prizes" type="Node2D" parent="." unique_id=1571220427]
+
+[node name="PrizeAmount" parent="Prizes" unique_id=1999000111 instance=ExtResource("20_amount")]
 
 [node name="Prize12" parent="Prizes" unique_id=637415890 instance=ExtResource("5_2h8qs")]
 position = Vector2(35, 263)

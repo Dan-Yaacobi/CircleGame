@@ -80,6 +80,10 @@ func _ready() -> void:
 	_update_glow_frame_uniforms()
 	_apply_all_glow_uniforms()
 	_movement_origin = position
+	# Moved every rendered frame in _process, so physics interpolation
+	# (which only samples on physics ticks) would make it judder.
+	if not Engine.is_editor_hint():
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	random_rotation()
 	
 func random_rotation() -> void:
@@ -168,6 +172,18 @@ func _measure_footprint_px_radius() -> float:
 		return 0.0
 	var hframes: int = max(sprite.hframes, 1)
 	var vframes: int = max(sprite.vframes, 1)
+	# Every prize shares one sprite sheet — measure each frame once, not once
+	# per prize (get_image() is a GPU readback that stalls the frame).
+	var key := "%d:%d:%d:%d" % [tex.get_instance_id(), hframes, vframes, sprite.frame]
+	if _footprint_cache.has(key):
+		return _footprint_cache[key]
+	var result := _scan_footprint_px_radius(tex, hframes, vframes)
+	_footprint_cache[key] = result
+	return result
+
+static var _footprint_cache: Dictionary = {}
+
+func _scan_footprint_px_radius(tex: Texture2D, hframes: int, vframes: int) -> float:
 	var frame_w: int = int(tex.get_width() / float(hframes))
 	var frame_h: int = int(tex.get_height() / float(vframes))
 

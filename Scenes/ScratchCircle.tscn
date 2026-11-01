@@ -37,6 +37,7 @@ antialiased = true
 script = ExtResource("2_line2d")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1396663698]
+process_callback = 0
 zoom = Vector2(0.9, 0.9)
 
 [node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=837175749]

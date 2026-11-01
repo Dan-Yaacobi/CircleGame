@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/card_type.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/CardEasy.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_card")
+display_name = "Easy"
+description = "5 prizes, 3 skulls"
+price = 5
+prize_min = 5
+prize_max = 20
+icon = ExtResource("2_icon")
+color = Color(0.45, 0.95, 0.5, 1)
+level_scene = "res://Scenes/Levels/Level1.tscn"

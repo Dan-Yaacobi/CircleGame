@@ -1,6 +1,7 @@
 @tool
 class_name ScratchCircle extends Node2D
 const COLLECTED = preload("uid://ddur1cjb66rk3")
+const MONEY_HUD = preload("res://Scenes/UI/money_hud.tscn")
 
 @onready var label: Label = $CanvasLayer/Label
 @export var curr_radius: float = 100.0:
@@ -53,6 +54,10 @@ var prize_found: Dictionary[int,int] = {}
 var bad_prizes_found: int = 0
 
 var lost: bool = false
+var ended: bool = false  # win or lose already happened — stops double payouts
+var prize_amount_node: PrizeAmount  # the hidden $ badge, if this level has one
+
+@onready var rules_label: Label = $CanvasLayer/Control/Label2
 
 func _ready() -> void:
 	_update_background_texture()
@@ -68,12 +73,33 @@ func _ready() -> void:
 		cover_sprite.visible = true
 		_setup_scratch_mask()
 		_update_boundary()
-		player.set_sprite_frame()
-		
+		player.apply_coin(GlobalVariables.current_coin)
+		_setup_money_hud()
+		# Not every level scene has this wired up in the editor.
+		if not restart_level_button.pressed.is_connected(_on_restart_level_button_pressed):
+			restart_level_button.pressed.connect(_on_restart_level_button_pressed)
+
 	for prize in prizes.get_children():
 		if prize is Prize:
 			prize.prize_revealed.connect(update_prize_found)
+		elif prize is PrizeAmount:
+			prize_amount_node = prize
+			prize.amount_revealed.connect(_on_prize_amount_revealed)
 	prizes.rotate(randf_range(0.0,TAU))
+	if not Engine.is_editor_hint() and prize_amount_node:
+		# Longer than the scene's default text: grow leftward from the right
+		# edge instead of running off-screen.
+		rules_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		rules_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		rules_label.text = "3 match + $ = win :)\n3 skulls = lose :("
+
+func _on_prize_amount_revealed(_amount: int) -> void:
+	check_win()
+
+# A level without a PrizeAmount node pays the card's rolled prize as soon
+# as you match 3 (no badge to find).
+func _prize_amount_revealed() -> bool:
+	return prize_amount_node == null or prize_amount_node.revealed
 
 func update_prize_found(_bad: bool, id: int) -> void:
 	if not _bad:
@@ -89,27 +115,48 @@ func update_prize_found(_bad: bool, id: int) -> void:
 	check_win()
 	
 func check_win() -> void:
+	if ended:
+		return
 	if bad_prizes_found >= bad_prize_to_lose:
 		lose()
+		return
 	for prize_id in prize_found.keys():
 		if prize_found[prize_id] >= good_prize_to_win:
-			win()
+			if _prize_amount_revealed():
+				win()
+			else:
+				rules_label.text = "Matched!\nNow find the $!"
+				rules_label.add_theme_color_override("font_color", Color(1, 0.85, 0.3))
+			return
 
 func win() -> void:
-	if !lost:
-		label.show()
-		label.text = "You Win!"
-		player.can_act = false
-		next_level_button.show()
-		next_level_button.disabled = false
+	ended = true
+	label.show()
+	label.text = "You Win!"
+	player.can_act = false
+	if GlobalVariables.current_card:
+		var payout := GlobalVariables.current_prize
+		GlobalVariables.add_money(payout)
+		next_level_button.text = "+$%d  Back to Shop" % payout
+	next_level_button.show()
+	next_level_button.disabled = false
 
 func lose() -> void:
 	lost = true
+	ended = true
 	label.show()
 	label.text = "You Lose!"
 	player.can_act = false
+	if GlobalVariables.current_card:
+		restart_level_button.text = "Back to Shop"
 	restart_level_button.show()
 	restart_level_button.disabled = false
+
+func _setup_money_hud() -> void:
+	var hud: Control = MONEY_HUD.instantiate()
+	$CanvasLayer.add_child(hud)
+	hud.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 16)
+	hud.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	
 func _setup_scratch_mask() -> void:
 	mask_image = Image.create_empty(mask_resolution, mask_resolution, false, Image.FORMAT_R8)
@@ -218,9 +265,16 @@ func _stamp_circle(center_px: Vector2, radius_px: float) -> void:
 				mask_image.set_pixel(x, y, Color(0, 0, 0, 0))  # revealed
 
 
+# Bought from the shop → always return there. Run standalone (from the
+# editor) → keep the old next-level / restart behavior for quick testing.
 func _on_next_level_button_pressed() -> void:
-	if next_level:
+	if GlobalVariables.current_card:
+		get_tree().change_scene_to_file(GlobalVariables.SHOP_SCENE)
+	elif next_level:
 		get_tree().change_scene_to_packed(next_level)
 
 func _on_restart_level_button_pressed() -> void:
-	get_tree().reload_current_scene()
+	if GlobalVariables.current_card:
+		get_tree().change_scene_to_file(GlobalVariables.SHOP_SCENE)
+	else:
+		get_tree().reload_current_scene()

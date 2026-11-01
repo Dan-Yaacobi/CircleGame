@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/prize_amount.tscn" id="20_amount"]
+[ext_resource type="Script" uid="uid://da40bhlvrpka3" path="res://Scripts/scratch_circle.gd" id="1_f8qf7"]
+[ext_resource type="Script" uid="uid://b5l117cc527ti" path="res://Scripts/line_2d.gd" id="3_d1swa"]
+[ext_resource type="Shader" uid="uid://cebiykxmiv0wa" path="res://Shaders/scratch_background.gdshader" id="4_ipaot"]
+[ext_resource type="PackedScene" uid="uid://b2bbjlgpo536g" path="res://Scenes/prize.tscn" id="5_ao4h1"]
+[ext_resource type="Texture2D" uid="uid://b0iddjy8gohwb" path="res://Assets/Backgrounds/MagicBG.png" id="5_lmdar"]
+[ext_resource type="Script" uid="uid://c3vm6ru5h2tb3" path="res://Scripts/movement_behavior.gd" id="8_move"]
+[ext_resource type="Shader" uid="uid://yptujjqjakb8" path="res://Shaders/scratch_cover.gdshader" id="6_ngp1c"]
+[ext_resource type="PackedScene" uid="uid://cuo1lj8ta6aqu" path="res://Scenes/Player.tscn" id="7_u5eb6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("4_ipaot")
+shader_parameter/circle_center = Vector2(0.5, 0.5)
+shader_parameter/radius_px = 400.0
+shader_parameter/texture_size = Vector2(1254, 1254)
+shader_parameter/edge_softness = 2.0
+shader_parameter/image_offset = Vector2(0, 0)
+shader_parameter/image_zoom = 0.7000000000000001
+shader_parameter/image_rotation = 0.0
+
+[sub_resource type="Resource" id="Resource_hard_orbit"]
+script = ExtResource("8_move")
+type = 4
+speed = 0.6
+
+[sub_resource type="Resource" id="Resource_hard_diag"]
+script = ExtResource("8_move")
+type = 3
+speed = 3.5
+distance = 40.0
+
+[sub_resource type="Resource" id="Resource_hard_horiz"]
+script = ExtResource("8_move")
+type = 2
+speed = 4.0
+distance = 35.0
+
+[sub_resource type="Resource" id="Resource_hard_skull"]
+script = ExtResource("8_move")
+type = 1
+speed = 2.5
+distance = 25.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cover"]
+shader = ExtResource("6_ngp1c")
+shader_parameter/cover_color = Color(0.55, 0.57, 0.62, 1)
+shader_parameter/edge_softness = 0.015
+
+[node name="CardHard" type="Node2D" unique_id=1433075271]
+script = ExtResource("1_f8qf7")
+curr_radius = 400.0
+max_shoots = -1
+background_texture = ExtResource("5_lmdar")
+image_zoom = 0.7000000000000001
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1867971872]
+points = PackedVector2Array(400, 0, 398.07388, 39.206856, 392.3141, 78.03613, 382.77615, 116.11387, 369.5518, 153.07336, 352.76852, 188.5587, 332.58783, 222.2281, 309.20416, 253.75731, 282.8427, 282.8427, 253.75731, 309.20416, 222.2281, 332.58783, 188.5587, 352.76852, 153.07336, 369.5518, 116.11387, 382.77615, 78.03613, 392.3141, 39.206856, 398.07388, 2.4492127e-14, 400, -39.206856, 398.07388, -78.03613, 392.3141, -116.11387, 382.77615, -153.07336, 369.5518, -188.5587, 352.76852, -222.2281, 332.58783, -253.75731, 309.20416, -282.8427, 282.8427, -309.20416, 253.75731, -332.58783, 222.2281, -352.76852, 188.5587, -369.5518, 153.07336, -382.77615, 116.11387, -392.3141, 78.03613, -398.07388, 39.206856, -400, 4.8984254e-14, -398.07388, -39.206856, -392.3141, -78.03613, -382.77615, -116.11387, -369.5518, -153.07336, -352.76852, -188.5587, -332.58783, -222.2281, -309.20416, -253.75731, -282.8427, -282.8427, -253.75731, -309.20416, -222.2281, -332.58783, -188.5587, -352.76852, -153.07336, -369.5518, -116.11387, -382.77615, -78.03613, -392.3141, -39.206856, -398.07388, -7.347638e-14, -400, 39.206856, -398.07388, 78.03613, -392.3141, 116.11387, -382.77615, 153.07336, -369.5518, 188.5587, -352.76852, 222.2281, -332.58783, 253.75731, -309.20416, 282.8427, -282.8427, 309.20416, -253.75731, 332.58783, -222.2281, 352.76852, -188.5587, 369.5518, -153.07336, 382.77615, -116.11387, 392.3141, -78.03613, 398.07388, -39.206856, 400, -9.796851e-14)
+width = 8.0
+antialiased = true
+script = ExtResource("3_d1swa")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1396663698]
+process_callback = 0
+zoom = Vector2(0.8, 0.8)
+
+[node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=837175749]
+material = SubResource("ShaderMaterial_bg")
+texture = ExtResource("5_lmdar")
+
+[node name="Prizes" type="Node2D" parent="." unique_id=1571220427]
+
+[node name="PrizeAmount" parent="Prizes" unique_id=1999000111 instance=ExtResource("20_amount")]
+
+[node name="Prize" parent="Prizes" unique_id=1504527797 instance=ExtResource("5_ao4h1")]
+position = Vector2(-178, -34)
+scale = Vector2(2, 2)
+frame = 2
+size = Vector2(2, 2)
+bad = true
+glow_color = Color(0.69803923, 0, 0.11372549, 1)
+
+[node name="Prize5" parent="Prizes" unique_id=1431807638 instance=ExtResource("5_ao4h1")]
+position = Vector2(195, 226)
+scale = Vector2(1.8, 1.8)
+frame = 2
+size = Vector2(1.8, 1.8)
+bad = true
+glow_color = Color(0.69803923, 0, 0.11372549, 1)
+
+[node name="Prize12" parent="Prizes" unique_id=637415890 instance=ExtResource("5_ao4h1")]
+position = Vector2(-19, 125)
+scale = Vector2(2, 2)
+frame = 2
+size = Vector2(2, 2)
+bad = true
+glow_color = Color(0.69803923, 0, 0.11372549, 1)
+
+[node name="Prize10" parent="Prizes" unique_id=840534234 instance=ExtResource("5_ao4h1")]
+position = Vector2(-130, -234.00002)
+scale = Vector2(3, 3)
+frame = 2
+size = Vector2(3, 3)
+bad = true
+glow_color = Color(0.69803923, 0, 0.11372549, 1)
+
+[node name="Prize2" parent="Prizes" unique_id=511138707 instance=ExtResource("5_ao4h1")]
+position = Vector2(20, -112)
+scale = Vector2(1.6, 1.6)
+frame = 1
+size = Vector2(1.6, 1.6)
+glow_color = Color(1, 1, 1, 1)
+movement = SubResource("Resource_hard_orbit")
+
+[node name="Prize9" parent="Prizes" unique_id=1163826514 instance=ExtResource("5_ao4h1")]
+position = Vector2(125, -194)
+scale = Vector2(2, 2)
+frame = 2
+size = Vector2(2, 2)
+bad = true
+glow_color = Color(0.69803923, 0, 0.11372549, 1)
+
+[node name="Prize3" parent="Prizes" unique_id=1435180995 instance=ExtResource("5_ao4h1")]
+position = Vector2(267, -55)
+scale = Vector2(2, 2)
+frame = 1
+size = Vector2(2, 2)
+glow_color = Color(1, 1, 1, 1)
+movement = SubResource("Resource_hard_diag")
+
+[node name="Prize4" parent="Prizes" unique_id=575650863 instance=ExtResource("5_ao4h1")]
+position = Vector2(-193.00002, 181)
+scale = Vector2(1.8, 1.8)
+frame = 1
+size = Vector2(1.8, 1.8)
+glow_color = Color(1, 1, 1, 1)
+movement = SubResource("Resource_hard_horiz")
+
+[node name="Prize13" parent="Prizes" unique_id=1873456120 instance=ExtResource("5_ao4h1")]
+position = Vector2(120, 40)
+scale = Vector2(2.2, 2.2)
+frame = 2
+size = Vector2(2.2, 2.2)
+bad = true
+glow_color = Color(0.69803923, 0, 0.11372549, 1)
+movement = SubResource("Resource_hard_skull")
+
+[node name="CoverSprite" type="Sprite2D" parent="." unique_id=202632716]
+visible = false
+material = SubResource("ShaderMaterial_cover")
+scale = Vector2(3.3333333, 3.3333333)
+
+[node name="Player" parent="." unique_id=2074714301 instance=ExtResource("7_u5eb6")]
+charge_speed_multiplier = 2.0
+launch_speed = 1250.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1689411971]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=468712843]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 14.0
+offset_top = 9.0
+offset_right = 54.0
+offset_bottom = 49.0
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control" unique_id=200309221]
+layout_mode = 0
+offset_left = 831.0
+offset_top = -3.0
+offset_right = 1129.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 40
+text = "3 prizes = win :)
+3 skulls = lose :("
+
+[node name="HBoxContainer" type="GridContainer" parent="CanvasLayer/Control" unique_id=1858489887]
+layout_mode = 1
+offset_right = 104.0
+offset_bottom = 32.0
+columns = 4
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=417473404]
+visible = false
+anchors_preset = -1
+anchor_left = 0.282
+anchor_top = 0.201
+anchor_right = 0.72300005
+anchor_bottom = 0.455
+offset_left = 0.13598633
+offset_top = -0.2480011
+offset_right = 0.10394287
+offset_bottom = 0.16000366
+theme_override_constants/shadow_offset_x = 50
+theme_override_constants/shadow_offset_y = 50
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 120
+text = "You Win!"
+
+[node name="NextLevelButton" type="Button" parent="CanvasLayer" unique_id=2127427978]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_top = -28.5
+offset_right = 93.0
+offset_bottom = 28.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+disabled = true
+text = "Next Level"
+
+[node name="RestartLevelButton" type="Button" parent="CanvasLayer" unique_id=1020374900]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_top = -28.5
+offset_right = 93.0
+offset_bottom = 28.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+disabled = true
+text = "Restart"
+
+[connection signal="pressed" from="CanvasLayer/NextLevelButton" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/RestartLevelButton" to="." method="_on_restart_level_button_pressed"]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CoinType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/coin_type.gd" id="1_coin"]
+[ext_resource type="Texture2D" path="res://Assets/Coins/Doubloon.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_coin")
+display_name = "Gold Doubloon"
+description = "Big, heavy, scratches wide."
+texture = ExtResource("2_tex")
+speed = 0.75
+size = 5.5
+luck = 0.0

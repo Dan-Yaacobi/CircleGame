@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/shop.gd" id="1_shop"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/ShopBG.png" id="2_bg"]
+[ext_resource type="Resource" path="res://Resources/Cards/easy.tres" id="3_easy"]
+[ext_resource type="Resource" path="res://Resources/Cards/medium.tres" id="4_medium"]
+[ext_resource type="Resource" path="res://Resources/Cards/hard.tres" id="5_hard"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/money_hud.tscn" id="6_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_broke"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.1, 0.05, 0.08, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.9, 0.25, 0.3, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shop")
+cards = Array[Resource]([ExtResource("3_easy"), ExtResource("4_medium"), ExtResource("5_hard")])
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.08, 0.05, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 52
+text = "Scratch Card Stand"
+horizontal_alignment = 1
+
+[node name="CardRow" type="HBoxContainer" parent="Center/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 32
+
+[node name="MoneyHUD" parent="." instance=ExtResource("6_hud")]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+
+[node name="ChangeCoinButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 22
+text = "Change Coin"
+
+[node name="HowToPlayButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 68.0
+offset_right = -16.0
+offset_bottom = 112.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 22
+text = "How to Play"
+
+[node name="BrokePanel" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="BrokePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Background" type="PanelContainer" parent="BrokePanel/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_broke")
+
+[node name="Message" type="Label" parent="BrokePanel/VBox/Background"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+text = "You're out of money!"
+horizontal_alignment = 1
+
+[node name="StartOverButton" type="Button" parent="BrokePanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Start Over ($20)"
