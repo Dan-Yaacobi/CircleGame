@@ -31,6 +31,9 @@ func _ready() -> void:
 		position = Vector2.from_angle(randf() * TAU) * randf() * center_jitter
 	amount = GlobalVariables.current_prize if GlobalVariables.current_card else default_amount
 	amount_label.text = "$%d" % amount
+	# Only the number is hidden: the badge still peeks through the scratch
+	# cover, but what it pays stays a secret until it's fully revealed.
+	amount_label.visible = false
 
 
 func _process(_delta: float) -> void:
@@ -47,11 +50,24 @@ func try_complete_reveal(scratch_circle: Node) -> void:
 	revealed = true
 	scratch_circle.reveal_area(local_pos, radius * 1.4)
 	reveal_effect.emitting = true
+	_pop_in_amount()
 	var base := scale
 	var tween := create_tween()
 	tween.tween_property(self, "scale", base * 1.3, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "scale", base, 0.2)
 	amount_revealed.emit(amount)
+
+
+func _pop_in_amount() -> void:
+	amount_label.visible = true
+	amount_label.pivot_offset = amount_label.size / 2.0
+	var base_scale := amount_label.scale
+	amount_label.scale = base_scale * 0.2
+	amount_label.modulate.a = 0.0
+	var tween := create_tween().set_parallel()
+	tween.tween_property(amount_label, "scale", base_scale, 0.35) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(amount_label, "modulate:a", 1.0, 0.12)
 
 
 func _scaled_footprint() -> float:

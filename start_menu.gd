@@ -18,6 +18,7 @@ const LUCK_RANGE := Vector2(0.0, 4.0)
 @onready var prev_button: Button = $Center/VBox/Picker/PrevButton
 @onready var next_button: Button = $Center/VBox/Picker/NextButton
 @onready var choose_button: Button = $Center/VBox/ChooseButton
+@onready var aim_toggle: CheckButton = $Center/VBox/AimToggle
 
 var index: int = 0
 
@@ -27,7 +28,31 @@ func _ready() -> void:
 	prev_button.pressed.connect(_step.bind(-1))
 	next_button.pressed.connect(_step.bind(1))
 	choose_button.pressed.connect(_on_choose_button_pressed)
+	aim_toggle.button_pressed = GlobalVariables.aim_mode
+	aim_toggle.toggled.connect(GlobalVariables.set_aim_mode)
+	for button: BaseButton in [prev_button, next_button, choose_button]:
+		_add_bounce(button)
 	_show_coin(false)
+
+
+# Buttons swell a little on hover and squish when pressed.
+func _add_bounce(button: BaseButton) -> void:
+	button.mouse_entered.connect(_bounce.bind(button, 1.08))
+	button.mouse_exited.connect(_bounce.bind(button, 1.0))
+	button.button_down.connect(_bounce.bind(button, 0.9))
+	button.button_up.connect(func():
+		_bounce(button, 1.08 if button.is_hovered() else 1.0))
+
+
+func _bounce(button: Control, to: float) -> void:
+	button.pivot_offset = button.size / 2.0
+	var old: Tween = button.get_meta("bounce_tween", null)
+	if old:
+		old.kill()
+	var tween := button.create_tween()
+	button.set_meta("bounce_tween", tween)
+	tween.tween_property(button, "scale", Vector2.ONE * to, 0.14) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _unhandled_input(event: InputEvent) -> void:

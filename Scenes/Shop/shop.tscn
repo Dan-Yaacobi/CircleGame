@@ -6,6 +6,9 @@
 [ext_resource type="Resource" path="res://Resources/Cards/medium.tres" id="4_medium"]
 [ext_resource type="Resource" path="res://Resources/Cards/hard.tres" id="5_hard"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/money_hud.tscn" id="6_hud"]
+[ext_resource type="Resource" path="res://Resources/Cards/square.tres" id="7_square"]
+[ext_resource type="Resource" path="res://Resources/Cards/heart.tres" id="8_heart"]
+[ext_resource type="Resource" path="res://Resources/Cards/star.tres" id="9_star"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_broke"]
 content_margin_left = 32.0
@@ -31,7 +34,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_shop")
-cards = Array[Resource]([ExtResource("3_easy"), ExtResource("4_medium"), ExtResource("5_hard")])
+cards = Array[Resource]([ExtResource("3_easy"), ExtResource("7_square"), ExtResource("4_medium"), ExtResource("8_heart"), ExtResource("9_star"), ExtResource("5_hard")])
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
@@ -56,12 +59,10 @@ mouse_filter = 2
 color = Color(0, 0, 0, 0.25)
 
 [node name="Center" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_right = 617.143
+offset_bottom = 1097.143
+scale = Vector2(1.75, 1.75)
 
 [node name="VBox" type="VBoxContainer" parent="Center"]
 layout_mode = 2
@@ -72,31 +73,33 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0.25, 0.08, 0.05, 1)
 theme_override_constants/outline_size = 14
-theme_override_font_sizes/font_size = 52
+theme_override_font_sizes/font_size = 73
 text = "Scratch Card Stand"
 horizontal_alignment = 1
 
-[node name="CardRow" type="HBoxContainer" parent="Center/VBox"]
+[node name="CardRow" type="GridContainer" parent="Center/VBox"]
 layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 32
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 14
+columns = 3
 
 [node name="MoneyHUD" parent="." instance=ExtResource("6_hud")]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 16.0
+offset_left = 24.0
+offset_top = 24.0
+scale = Vector2(1.75, 1.75)
 
 [node name="ChangeCoinButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -176.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = 60.0
+offset_left = -324.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 101.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 53
 text = "Change Coin"
 
 [node name="HowToPlayButton" type="Button" parent="."]
@@ -104,22 +107,20 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -176.0
-offset_top = 68.0
-offset_right = -16.0
-offset_bottom = 112.0
+offset_left = -324.0
+offset_top = 115.0
+offset_right = -24.0
+offset_bottom = 192.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 53
 text = "How to Play"
 
 [node name="BrokePanel" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_right = 617.143
+offset_bottom = 1097.143
+scale = Vector2(1.75, 1.75)
 visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="BrokePanel"]
 layout_mode = 2
@@ -134,12 +135,12 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.5, 0.5, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 56
 text = "You're out of money!"
 horizontal_alignment = 1
 
 [node name="StartOverButton" type="Button" parent="BrokePanel/VBox"]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 39
 text = "Start Over ($20)"

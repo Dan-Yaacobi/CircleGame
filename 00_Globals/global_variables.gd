@@ -30,13 +30,29 @@ const SAVE_PATH: String = "user://save.cfg"
 # Persisted across launches so the tutorial only auto-plays the first time.
 var tutorial_done: bool = false
 
+# Shot style, toggled on the coin select menu. Off: hold to roll faster,
+# release to flick through the center. On: hold to aim with the mouse,
+# release to flick along the aim line.
+var aim_mode: bool = false
+
 
 func _ready() -> void:
 	# The coin moves in _physics_process (60 Hz). Without interpolation, on
 	# a faster display (e.g. 165 Hz) it only moves on ~1 in 3 frames and
 	# visibly stutters. Interpolation draws it smoothly between ticks.
 	get_tree().physics_interpolation = true
+	# The project filters textures as Nearest (for the pixel art), and text
+	# would inherit that — so scaled UI text came out blocky. The font is
+	# imported as MSDF, which only stays sharp at every scale when sampled
+	# with Linear filtering, so switch every text node over as it appears.
+	get_tree().node_added.connect(_smooth_text)
 	_load()
+
+
+func _smooth_text(node: Node) -> void:
+	if (node is Label or node is Button or node is RichTextLabel or node is LineEdit) \
+			and node.texture_filter == CanvasItem.TEXTURE_FILTER_PARENT_NODE:
+		node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 
 func mark_tutorial_done() -> void:
@@ -44,16 +60,23 @@ func mark_tutorial_done() -> void:
 	_save()
 
 
+func set_aim_mode(on: bool) -> void:
+	aim_mode = on
+	_save()
+
+
 func _load() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) == OK:
 		tutorial_done = cfg.get_value("progress", "tutorial_done", false)
+		aim_mode = cfg.get_value("settings", "aim_mode", false)
 
 
 func _save() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(SAVE_PATH)  # keep any other keys
 	cfg.set_value("progress", "tutorial_done", tutorial_done)
+	cfg.set_value("settings", "aim_mode", aim_mode)
 	cfg.save(SAVE_PATH)
 
 

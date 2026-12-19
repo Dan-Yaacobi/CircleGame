@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/card_type.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/CardSquare.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_card")
+display_name = "Square"
+description = "6 prizes, 4 skulls"
+price = 8
+prize_min = 8
+prize_max = 35
+icon = ExtResource("2_icon")
+color = Color(0.4, 0.75, 1, 1)
+level_scene = "res://Scenes/Levels/SquareTest.tscn"

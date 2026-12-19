@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://Resources/Coins/lucky_cat.tres" id="6_cat"]
 [ext_resource type="Resource" path="res://Resources/Coins/clover.tres" id="7_clover"]
 [ext_resource type="Resource" path="res://Resources/Coins/cursed.tres" id="8_cursed"]
+[ext_resource type="Theme" path="res://Resources/menu_theme.tres" id="9_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_bar_bg"]
 bg_color = Color(0, 0, 0, 0.5)
@@ -44,6 +45,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("9_theme")
 script = ExtResource("1_jgtwh")
 coins = Array[Resource]([ExtResource("3_penny"), ExtResource("4_dime"), ExtResource("5_doubloon"), ExtResource("6_cat"), ExtResource("7_clover"), ExtResource("8_cursed")])
 
@@ -70,12 +72,10 @@ mouse_filter = 2
 color = Color(0, 0, 0, 0.45)
 
 [node name="Center" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_right = 617.143
+offset_bottom = 1097.143
+scale = Vector2(1.75, 1.75)
 
 [node name="VBox" type="VBoxContainer" parent="Center"]
 layout_mode = 2
@@ -86,7 +86,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0.25, 0.08, 0.05, 1)
 theme_override_constants/outline_size = 14
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 67
 text = "Choose Your Coin"
 horizontal_alignment = 1
 
@@ -98,8 +98,9 @@ theme_override_constants/separation = 32
 [node name="PrevButton" type="Button" parent="Center/VBox/Picker"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+theme_type_variation = &"ArrowButton"
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 45
 text = "<"
 
 [node name="Coin" type="TextureRect" parent="Center/VBox/Picker"]
@@ -111,15 +112,16 @@ stretch_mode = 5
 [node name="NextButton" type="Button" parent="Center/VBox/Picker"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+theme_type_variation = &"ArrowButton"
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 45
 text = ">"
 
 [node name="Name" type="Label" parent="Center/VBox"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 48
 text = "Copper Penny"
 horizontal_alignment = 1
 
@@ -128,7 +130,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 28
 text = "Reliable all-rounder."
 horizontal_alignment = 1
 
@@ -143,7 +145,7 @@ columns = 2
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 31
 text = "Speed"
 
 [node name="SpeedBar" type="ProgressBar" parent="Center/VBox/Stats"]
@@ -159,7 +161,7 @@ show_percentage = false
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 31
 text = "Size"
 
 [node name="SizeBar" type="ProgressBar" parent="Center/VBox/Stats"]
@@ -175,7 +177,7 @@ show_percentage = false
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 31
 text = "Luck"
 
 [node name="LuckBar" type="ProgressBar" parent="Center/VBox/Stats"]
@@ -188,8 +190,19 @@ value = 50.0
 show_percentage = false
 
 [node name="ChooseButton" type="Button" parent="Center/VBox"]
-custom_minimum_size = Vector2(220, 52)
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 39
+text = "Choose"
+
+[node name="AimToggle" type="CheckButton" parent="Center/VBox"]
 layout_mode = 2
 size_flags_horizontal = 4
+tooltip_text = "Off: hold to roll faster, release to flick through the center.
+On: hold to aim with the mouse, release to flick along the line."
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 28
-text = "Choose"
+text = "Aim Shot (hold to aim)"

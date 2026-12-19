@@ -37,5 +37,11 @@ func update_mask_radius(radius: float):
 	var mat = background_sprite.material as ShaderMaterial
 	mat.set_shader_parameter("radius_px", radius)
 
-func bend_boundary(angle: float) -> void:
-	circle_shape.bend_at(angle)
+# u = where along the edge the coin hit (CardShape parameter).
+func bend_boundary(u: float) -> void:
+	circle_shape.bend_at(u)
+
+static var _shape := CircleCardShape.new()
+
+func get_shape() -> CardShape:
+	return _shape

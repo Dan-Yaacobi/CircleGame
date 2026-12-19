@@ -47,10 +47,40 @@ func _ready() -> void:
 		elif node is PrizeAmount:
 			node.amount_revealed.connect(func(_amount): _refresh_goal.call_deferred())
 
-	level.rules_label.hide()  # the tutorial panel explains the rules instead
+	_fit_to_card()
 	level.next_level_button.text = "Go to the Stand"
 	skip_button.pressed.connect(_finish)
 	_show_step()
+
+
+# Prints the tutorial onto the card: its text takes the how-to-play panel's
+# place, and Skip becomes the ticket on the prize plaque (where the claim
+# button appears at the end).
+func _fit_to_card() -> void:
+	var frame := level.card_frame
+	frame.set_rules_visible(false)
+	frame.plaque_label.hide()
+	var rules_rect := Rect2(frame.rules.position, frame.rules.size)
+	panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	panel.position = rules_rect.position
+	panel.size = rules_rect.size
+	panel.custom_minimum_size = rules_rect.size
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	var ink := Color(0.3, 0.22, 0.14)
+	step_label.add_theme_color_override("font_color", Color(0.55, 0.05, 0.08))
+	step_label.add_theme_font_size_override("font_size", 48)
+	text_label.add_theme_color_override("font_color", ink)
+	text_label.add_theme_constant_override("outline_size", 0)
+	text_label.add_theme_font_size_override("font_size", 46)
+	text_label.add_theme_constant_override("line_spacing", -8)
+	var ticket := frame.next_button
+	skip_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	skip_button.position = ticket.position
+	skip_button.size = ticket.size
+	for state in ["normal", "hover", "pressed"]:
+		skip_button.add_theme_stylebox_override(state, ticket.get_theme_stylebox(state))
+		skip_button.add_theme_color_override("font_%s_color" % state if state != "normal" else "font_color", ticket.get_theme_color("font_color"))
+	skip_button.add_theme_font_size_override("font_size", 60)
 
 
 func _process(_delta: float) -> void:
@@ -107,7 +137,10 @@ func _show_step() -> void:
 		Step.REVERSE:
 			text_label.text = "Nice! The coin scratches everything it slides over.\n\nFlick again, and click WHILE it's sliding to bring it back to where it started."
 		Step.CHARGE:
-			text_label.text = "Hold the button to roll faster, then release to flick.\n\nUse it to line up your shots."
+			if GlobalVariables.aim_mode:
+				text_label.text = "Hold the button to aim - move the mouse to steer the line, then release to flick that way.\n\nUse it to line up your shots."
+			else:
+				text_label.text = "Hold the button to roll faster, then release to flick.\n\nUse it to line up your shots."
 		Step.GOAL:
 			_refresh_goal()
 			return

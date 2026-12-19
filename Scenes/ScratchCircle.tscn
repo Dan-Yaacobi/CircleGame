@@ -128,7 +128,7 @@ offset_left = 831.0
 offset_top = -3.0
 offset_right = 1129.0
 offset_bottom = 110.0
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 56
 text = "3 prizes = win :)
 3 skulls = lose :("
 
@@ -152,7 +152,7 @@ offset_bottom = 0.16000366
 theme_override_constants/shadow_offset_x = 50
 theme_override_constants/shadow_offset_y = 50
 theme_override_constants/outline_size = 50
-theme_override_font_sizes/font_size = 120
+theme_override_font_sizes/font_size = 168
 text = "You Win!"
 
 [node name="NextLevelButton" type="Button" parent="CanvasLayer" unique_id=2127427978]
@@ -168,7 +168,7 @@ offset_right = 93.0
 offset_bottom = 28.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 49
 disabled = true
 text = "Next Level"
 
@@ -185,7 +185,7 @@ offset_right = 93.0
 offset_bottom = 28.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 49
 disabled = true
 text = "Restart"
 

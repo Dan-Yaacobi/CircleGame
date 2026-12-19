@@ -7,7 +7,7 @@ const SHOP_CARD = preload("res://Scenes/Shop/shop_card.tscn")
 
 @export var cards: Array[CardType] = []
 
-@onready var card_row: HBoxContainer = $Center/VBox/CardRow
+@onready var card_row: GridContainer = $Center/VBox/CardRow
 @onready var broke_panel: Control = $BrokePanel
 @onready var start_over_button: Button = $BrokePanel/VBox/StartOverButton
 @onready var change_coin_button: Button = $ChangeCoinButton

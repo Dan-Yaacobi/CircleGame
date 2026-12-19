@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://b2bbjlgpo536g" path="res://Scenes/prize.tscn" id="5_2h8qs"]
 [ext_resource type="Shader" uid="uid://yptujjqjakb8" path="res://Shaders/scratch_cover.gdshader" id="6_rpty4"]
 [ext_resource type="PackedScene" uid="uid://cuo1lj8ta6aqu" path="res://Scenes/Player.tscn" id="7_6jj8j"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/FrameTutorial.png" id="card_frame_art"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/UnderTutorial.png" id="card_under_art"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
 shader = ExtResource("4_bdlbp")
@@ -18,7 +20,7 @@ shader_parameter/radius_px = 350.0
 shader_parameter/texture_size = Vector2(1254, 1254)
 shader_parameter/edge_softness = 2.0
 shader_parameter/image_offset = Vector2(0, 0)
-shader_parameter/image_zoom = 0.6000000000000001
+shader_parameter/image_zoom = 1.0
 shader_parameter/image_rotation = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cover"]
@@ -46,9 +48,10 @@ corner_radius_bottom_left = 12
 script = ExtResource("1_ysn8j")
 curr_radius = 350.0
 max_shoots = -1
-background_texture = ExtResource("2_6ll4n")
+background_texture = ExtResource("card_under_art")
+card_frame_texture = ExtResource("card_frame_art")
+card_title = "Practice Card"
 next_level = ExtResource("3_8h4de")
-image_zoom = 0.6000000000000001
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1867971872]
 points = PackedVector2Array(350, 0, 348.31467, 34.306, 343.27484, 68.28162, 334.92914, 101.59963, 323.35782, 133.9392, 308.67245, 164.98886, 291.01434, 194.44958, 270.55365, 222.03764, 247.48737, 247.48737, 222.03764, 270.55365, 194.44958, 291.01434, 164.98886, 308.67245, 133.9392, 323.35782, 101.59963, 334.92914, 68.28162, 343.27484, 34.306, 348.31467, 2.1430611e-14, 350, -34.306, 348.31467, -68.28162, 343.27484, -101.59963, 334.92914, -133.9392, 323.35782, -164.98886, 308.67245, -194.44958, 291.01434, -222.03764, 270.55365, -247.48737, 247.48737, -270.55365, 222.03764, -291.01434, 194.44958, -308.67245, 164.98886, -323.35782, 133.9392, -334.92914, 101.59963, -343.27484, 68.28162, -348.31467, 34.306, -350, 4.2861222e-14, -348.31467, -34.306, -343.27484, -68.28162, -334.92914, -101.59963, -323.35782, -133.9392, -308.67245, -164.98886, -291.01434, -194.44958, -270.55365, -222.03764, -247.48737, -247.48737, -222.03764, -270.55365, -194.44958, -291.01434, -164.98886, -308.67245, -133.9392, -323.35782, -101.59963, -334.92914, -68.28162, -343.27484, -34.306, -348.31467, -6.4291834e-14, -350, 34.306, -348.31467, 68.28162, -343.27484, 101.59963, -334.92914, 133.9392, -323.35782, 164.98886, -308.67245, 194.44958, -291.01434, 222.03764, -270.55365, 247.48737, -247.48737, 270.55365, -222.03764, 291.01434, -194.44958, 308.67245, -164.98886, 323.35782, -133.9392, 334.92914, -101.59963, 343.27484, -68.28162, 348.31467, -34.306, 350, -8.5722445e-14)
@@ -62,7 +65,7 @@ zoom = Vector2(0.9, 0.9)
 
 [node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=837175749]
 material = SubResource("ShaderMaterial_bg")
-texture = ExtResource("2_6ll4n")
+texture = ExtResource("card_under_art")
 
 [node name="Prizes" type="Node2D" parent="." unique_id=1571220427]
 
@@ -110,83 +113,6 @@ charge_speed_multiplier = 2.0
 launch_speed = 1250.0
 reveal_radius = 10.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1689411971]
-
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=468712843]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 14.0
-offset_top = 9.0
-offset_right = 54.0
-offset_bottom = 49.0
-
-[node name="Label2" type="Label" parent="CanvasLayer/Control" unique_id=200309221]
-layout_mode = 0
-offset_left = 831.0
-offset_top = -3.0
-offset_right = 1129.0
-offset_bottom = 110.0
-theme_override_font_sizes/font_size = 40
-text = "3 prizes = win :)
-3 skulls = lose :("
-
-[node name="HBoxContainer" type="GridContainer" parent="CanvasLayer/Control" unique_id=1858489887]
-layout_mode = 1
-offset_right = 104.0
-offset_bottom = 32.0
-columns = 4
-
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=417473404]
-visible = false
-anchors_preset = -1
-anchor_left = 0.282
-anchor_top = 0.201
-anchor_right = 0.72300005
-anchor_bottom = 0.455
-offset_left = 0.13598633
-offset_top = -0.2480011
-offset_right = 0.10394287
-offset_bottom = 0.16000366
-theme_override_constants/shadow_offset_x = 50
-theme_override_constants/shadow_offset_y = 50
-theme_override_constants/outline_size = 50
-theme_override_font_sizes/font_size = 120
-text = "You Win!"
-
-[node name="NextLevelButton" type="Button" parent="CanvasLayer" unique_id=2127427978]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -93.0
-offset_top = -28.5
-offset_right = 93.0
-offset_bottom = 28.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 35
-disabled = true
-text = "Next Level"
-
-[node name="RestartLevelButton" type="Button" parent="CanvasLayer" unique_id=1020374900]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -93.0
-offset_top = -28.5
-offset_right = 93.0
-offset_bottom = 28.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 35
-disabled = true
-text = "Restart"
-
 [node name="TutorialController" type="Node" parent="." unique_id=1777000222]
 script = ExtResource("30_tut")
 
@@ -216,7 +142,7 @@ theme_override_constants/separation = 4
 [node name="StepLabel" type="Label" parent="TutorialController/UI/Panel/VBox" unique_id=1777000226]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 25
 text = "Tutorial  1 / 4"
 horizontal_alignment = 1
 
@@ -224,7 +150,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 28
 text = "Your coin rolls around the edge of the card."
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -239,8 +165,6 @@ offset_right = -16.0
 offset_bottom = 60.0
 grow_horizontal = 0
 focus_mode = 0
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 31
 text = "Skip Tutorial"
 
-[connection signal="pressed" from="CanvasLayer/NextLevelButton" to="." method="_on_next_level_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/RestartLevelButton" to="." method="_on_restart_level_button_pressed"]

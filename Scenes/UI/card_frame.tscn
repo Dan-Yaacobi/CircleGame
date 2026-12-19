@@ -1,0 +1,230 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/card_frame.gd" id="1_frame"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/FrameEasy.png" id="2_art"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/LightsA.png" id="3_lights"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/TicketNormal.png" id="4_tick"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/TicketHover.png" id="5_tick"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/TicketPressed.png" id="6_tick"]
+
+[sub_resource type="StyleBoxTexture" id="Ticket_normal"]
+texture = ExtResource("4_tick")
+texture_margin_left = 56.0
+texture_margin_top = 20.0
+texture_margin_right = 16.0
+texture_margin_bottom = 20.0
+content_margin_left = 60.0
+content_margin_top = 2.0
+content_margin_right = 24.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="Ticket_hover"]
+texture = ExtResource("5_tick")
+texture_margin_left = 56.0
+texture_margin_top = 20.0
+texture_margin_right = 16.0
+texture_margin_bottom = 20.0
+content_margin_left = 60.0
+content_margin_top = 2.0
+content_margin_right = 24.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="Ticket_pressed"]
+texture = ExtResource("6_tick")
+texture_margin_left = 56.0
+texture_margin_top = 20.0
+texture_margin_right = 16.0
+texture_margin_bottom = 20.0
+content_margin_left = 60.0
+content_margin_top = 2.0
+content_margin_right = 24.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Stamp_box"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.98, 0.95, 0.86, 0.88)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.1, 0.55, 0.2, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[node name="CardFrame" type="Node"]
+script = ExtResource("1_frame")
+
+[node name="Art" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Frame" type="TextureRect" parent="Art"]
+offset_right = 1080.0
+offset_bottom = 1920.0
+mouse_filter = 2
+texture = ExtResource("2_art")
+expand_mode = 1
+
+[node name="Lights" type="TextureRect" parent="Art"]
+offset_right = 1080.0
+offset_bottom = 1920.0
+mouse_filter = 2
+texture = ExtResource("3_lights")
+expand_mode = 1
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1080.0
+offset_bottom = 1920.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="HUD/Root"]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 72.0
+offset_right = 944.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(1, 0.93, 0.6, 1)
+theme_override_colors/font_shadow_color = Color(0.07, 0.05, 0.09, 0.8)
+theme_override_colors/font_outline_color = Color(0.07, 0.05, 0.09, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 92
+text = "LUCKY SCRATCH"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Plaque" type="Label" parent="HUD/Root"]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 424.0
+offset_right = 832.0
+offset_bottom = 488.0
+theme_override_colors/font_color = Color(0.23, 0.13, 0.03, 1)
+theme_override_font_sizes/font_size = 62
+text = "WIN UP TO $20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rules" type="Control" parent="HUD/Root"]
+anchors_preset = 0
+offset_left = 112.0
+offset_top = 548.0
+offset_right = 968.0
+offset_bottom = 820.0
+mouse_filter = 2
+
+[node name="MatchLabel" type="Label" parent="HUD/Root/Rules"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0.35, 0.27, 0.19, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 54
+text = "MATCH 3
+TO WIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MatchSlots" type="HBoxContainer" parent="HUD/Root/Rules"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 16.0
+offset_right = 856.0
+offset_bottom = 112.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="AvoidLabel" type="Label" parent="HUD/Root/Rules"]
+layout_mode = 0
+offset_top = 144.0
+offset_right = 200.0
+offset_bottom = 272.0
+theme_override_colors/font_color = Color(0.35, 0.27, 0.19, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 54
+text = "3 SKULLS
+LOSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AvoidSlots" type="HBoxContainer" parent="HUD/Root/Rules"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 160.0
+offset_right = 856.0
+offset_bottom = 256.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Balance" type="Label" parent="HUD/Root"]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 1790.0
+offset_right = 992.0
+offset_bottom = 1850.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_font_sizes/font_size = 66
+text = "$20"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stamp" type="Label" parent="HUD/Root"]
+visible = false
+layout_mode = 0
+offset_left = 190.0
+offset_top = 572.0
+offset_right = 890.0
+offset_bottom = 772.0
+rotation = -0.12
+pivot_offset = Vector2(350, 100)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.1, 0.55, 0.2, 1)
+theme_override_font_sizes/font_size = 168
+theme_override_styles/normal = SubResource("Stamp_box")
+text = "WINNER!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextButton" type="Button" parent="HUD/Root"]
+visible = false
+layout_mode = 0
+offset_left = 200.0
+offset_top = 420.0
+offset_right = 880.0
+offset_bottom = 492.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.23, 0.13, 0.03, 1)
+theme_override_colors/font_hover_color = Color(0.23, 0.13, 0.03, 1)
+theme_override_colors/font_pressed_color = Color(0.23, 0.13, 0.03, 1)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("Ticket_normal")
+theme_override_styles/hover = SubResource("Ticket_hover")
+theme_override_styles/pressed = SubResource("Ticket_pressed")
+text = "Next Card"
+
+[node name="RestartButton" type="Button" parent="HUD/Root"]
+visible = false
+layout_mode = 0
+offset_left = 200.0
+offset_top = 420.0
+offset_right = 880.0
+offset_bottom = 492.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.23, 0.13, 0.03, 1)
+theme_override_colors/font_hover_color = Color(0.23, 0.13, 0.03, 1)
+theme_override_colors/font_pressed_color = Color(0.23, 0.13, 0.03, 1)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("Ticket_normal")
+theme_override_styles/hover = SubResource("Ticket_hover")
+theme_override_styles/pressed = SubResource("Ticket_pressed")
+text = "Try Again"

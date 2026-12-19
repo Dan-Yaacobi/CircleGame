@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RegularPolygonCardShape" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Shapes/regular_polygon_card_shape.gd" id="1_shape"]
+
+[resource]
+script = ExtResource("1_shape")
+sides = 3

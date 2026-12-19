@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://da40bhlvrpka3" path="res://Scripts/scratch_circle.gd" id="1_k0a1a"]
+[ext_resource type="Script" uid="uid://b5l117cc527ti" path="res://Scripts/line_2d.gd" id="2_line2d"]
+[ext_resource type="Shader" uid="uid://cebiykxmiv0wa" path="res://Shaders/scratch_background.gdshader" id="3_bgshader"]
+[ext_resource type="Texture2D" uid="uid://crao27ycj27ir" path="res://Assets/Backgrounds/PirateBG.png" id="4_4wkcb"]
+[ext_resource type="PackedScene" uid="uid://b2bbjlgpo536g" path="res://Scenes/prize.tscn" id="5_4wkcb"]
+[ext_resource type="PackedScene" uid="uid://cuo1lj8ta6aqu" path="res://Scenes/Player.tscn" id="5_player"]
+[ext_resource type="Shader" uid="uid://yptujjqjakb8" path="res://Shaders/scratch_cover.gdshader" id="6_covershader"]
+[ext_resource type="Resource" path="res://Resources/Shapes/heart.tres" id="7_shape"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/FrameHeart.png" id="card_frame_art"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/UnderHeart.png" id="card_under_art"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("3_bgshader")
+shader_parameter/circle_center = Vector2(0.5, 0.5)
+shader_parameter/texture_size = Vector2(1254, 1254)
+shader_parameter/edge_softness = 2.0
+shader_parameter/image_offset = Vector2(0, 0)
+shader_parameter/image_zoom = 1.0
+shader_parameter/image_rotation = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cover"]
+shader = ExtResource("6_covershader")
+shader_parameter/cover_color = Color(0.55, 0.57, 0.62, 1)
+shader_parameter/edge_softness = 0.015
+
+[node name="HeartTest" type="Node2D" unique_id=1433075271]
+script = ExtResource("1_k0a1a")
+shape = ExtResource("7_shape")
+curr_radius = 480.0
+max_shoots = -1
+background_texture = ExtResource("card_under_art")
+card_frame_texture = ExtResource("card_frame_art")
+card_title = "Sweetheart"
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1867971872]
+width = 8.0
+antialiased = true
+script = ExtResource("2_line2d")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1396663698]
+process_callback = 0
+zoom = Vector2(0.62, 0.62)
+
+[node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=837175749]
+material = SubResource("ShaderMaterial_bg")
+texture = ExtResource("card_under_art")
+
+[node name="Prizes" type="Node2D" parent="." unique_id=1571220427]
+
+[node name="Prize" parent="Prizes" unique_id=1504527797 instance=ExtResource("5_4wkcb")]
+position = Vector2(122, -46)
+scale = Vector2(2, 2)
+frame = 2
+size = Vector2(2, 2)
+bad = true
+
+[node name="Prize12" parent="Prizes" unique_id=637415890 instance=ExtResource("5_4wkcb")]
+position = Vector2(109, 139)
+scale = Vector2(2, 2)
+frame = 2
+size = Vector2(2, 2)
+bad = true
+
+[node name="Prize10" parent="Prizes" unique_id=840534234 instance=ExtResource("5_4wkcb")]
+position = Vector2(-252, -81)
+scale = Vector2(3, 3)
+frame = 2
+size = Vector2(3, 3)
+bad = true
+
+[node name="Prize2" parent="Prizes" unique_id=511138707 instance=ExtResource("5_4wkcb")]
+position = Vector2(-37, -111)
+scale = Vector2(2, 2)
+frame = 1
+size = Vector2(2, 2)
+
+[node name="Prize11" parent="Prizes" unique_id=907809180 instance=ExtResource("5_4wkcb")]
+position = Vector2(-4, -149)
+
+[node name="Prize6" parent="Prizes" unique_id=2102448475 instance=ExtResource("5_4wkcb")]
+position = Vector2(-206, 56)
+scale = Vector2(2, 2)
+size = Vector2(2, 2)
+
+[node name="Prize8" parent="Prizes" unique_id=1435238262 instance=ExtResource("5_4wkcb")]
+position = Vector2(122, 86)
+
+[node name="Prize9" parent="Prizes" unique_id=1163826514 instance=ExtResource("5_4wkcb")]
+position = Vector2(125, -194)
+scale = Vector2(2, 2)
+frame = 2
+size = Vector2(2, 2)
+bad = true
+
+[node name="Prize3" parent="Prizes" unique_id=1435180995 instance=ExtResource("5_4wkcb")]
+position = Vector2(253, -88)
+scale = Vector2(3, 3)
+frame = 1
+size = Vector2(3, 3)
+
+[node name="Prize4" parent="Prizes" unique_id=575650863 instance=ExtResource("5_4wkcb")]
+position = Vector2(-80, 148)
+scale = Vector2(2.5, 2.5)
+frame = 1
+size = Vector2(2.5, 2.5)
+
+[node name="CoverSprite" type="Sprite2D" parent="." unique_id=202632716]
+visible = false
+material = SubResource("ShaderMaterial_cover")
+scale = Vector2(10.0, 10.0)
+
+[node name="Player" parent="." unique_id=2074714301 instance=ExtResource("5_player")]
+charge_speed_multiplier = 2.0
+launch_speed = 1250.0
+

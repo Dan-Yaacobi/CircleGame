@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://Scripts/shop_card.gd" id="1_card"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_card"]
-content_margin_left = 16.0
+content_margin_left = 10.0
 content_margin_top = 12.0
-content_margin_right = 16.0
+content_margin_right = 10.0
 content_margin_bottom = 14.0
 bg_color = Color(0.1, 0.07, 0.16, 0.88)
 border_width_left = 3
@@ -19,7 +19,7 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [node name="ShopCard" type="PanelContainer"]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(170, 0)
 theme_override_styles/panel = SubResource("StyleBox_card")
 script = ExtResource("1_card")
 
@@ -31,7 +31,7 @@ theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 39
 text = "Easy"
 horizontal_alignment = 1
 
@@ -46,21 +46,22 @@ stretch_mode = 5
 [node name="Description" type="Label" parent="VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 22
 text = "5 prizes, 3 skulls"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Prize" type="Label" parent="VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 28
 text = "Win $10"
 horizontal_alignment = 1
 
 [node name="BuyButton" type="Button" parent="VBox"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 31
 text = "Buy  $5"
