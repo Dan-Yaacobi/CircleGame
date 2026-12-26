@@ -1,22 +1,21 @@
 class_name CardType extends Resource
 
-## One kind of scratch card the shop can sell. Make a new .tres per card
-## (see Resources/Cards/) and add it to the shop's `cards` list.
+## One difficulty of scratch card the shop sells. Its shape is rolled apart
+## from it (ShapeType). Make a new .tres per difficulty (see Resources/Cards/)
+## and add it to the shop's `cards` list.
 
 @export var display_name: String = "Card"
-@export_multiline var description: String = ""
 @export var price: int = 5
-## The hidden prize is rolled between these when the card is bought.
-@export var prize_min: int = 5
-@export var prize_max: int = 20
-@export var icon: Texture2D
+## How good and how dangerous the card is. The generator rolls its symbols,
+## their values and its skulls from this (see CardGenerator).
+@export_range(1, 20, 1) var level: int = 1
+## Makes the scratch area bigger or smaller, whatever its shape.
+@export_range(0.5, 1.5, 0.005) var size: float = 1.0
 @export var color: Color = Color.WHITE  # accent for the name label
 @export_file("*.tscn") var level_scene: String
-
-
-## Rolls the hidden prize. luck 0 is a fair (uniform) roll; higher luck
-## pushes results toward prize_max: the roll is randf()^(1 / (1 + luck)),
-## so average roll is 50% of the range at luck 0, 67% at 1, 80% at 3.
-func roll_prize(luck: float = 0.0) -> int:
-	var t := pow(randf(), 1.0 / (1.0 + maxf(luck, 0.0)))
-	return int(round(lerpf(prize_min, prize_max, t)))
+@export_group("Art")
+@export var icons: Dictionary[StringName, Texture2D] = {}  # by ShapeType.id
+## Name on the card's title ribbon.
+@export var title: String = ""
+@export var frame: Texture2D
+@export var background: Texture2D

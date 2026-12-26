@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Level1.tscn" id="1_level"]
+[ext_resource type="Script" path="res://Scripts/ability_scratch.gd" id="2_script"]
+
+[node name="AbilityScratch" instance=ExtResource("1_level")]
+script = ExtResource("2_script")
+next_level = null

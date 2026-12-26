@@ -1,11 +1,8 @@
 [gd_scene format=3 uid="uid://djy8s3hpxhhhx"]
 
-[ext_resource type="PackedScene" path="res://Scenes/prize_amount.tscn" id="20_amount"]
 [ext_resource type="Script" uid="uid://da40bhlvrpka3" path="res://Scripts/scratch_circle.gd" id="1_f8qf7"]
 [ext_resource type="Script" uid="uid://b5l117cc527ti" path="res://Scripts/line_2d.gd" id="3_d1swa"]
 [ext_resource type="Shader" uid="uid://cebiykxmiv0wa" path="res://Shaders/scratch_background.gdshader" id="4_ipaot"]
-[ext_resource type="PackedScene" uid="uid://b2bbjlgpo536g" path="res://Scenes/prize.tscn" id="5_ao4h1"]
-[ext_resource type="Texture2D" uid="uid://br5dvir3rv6du" path="res://Assets/Backgrounds/CasinoBG.png" id="5_lmdar"]
 [ext_resource type="Shader" uid="uid://yptujjqjakb8" path="res://Shaders/scratch_cover.gdshader" id="6_ngp1c"]
 [ext_resource type="PackedScene" uid="uid://cuo1lj8ta6aqu" path="res://Scenes/Player.tscn" id="7_u5eb6"]
 [ext_resource type="Texture2D" path="res://Assets/Cards/FrameMedium.png" id="card_frame_art"]
@@ -24,12 +21,12 @@ shader_parameter/image_rotation = 0.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cover"]
 shader = ExtResource("6_ngp1c")
 shader_parameter/cover_color = Color(0.55, 0.57, 0.62, 1)
-shader_parameter/edge_softness = 0.015
 
 [node name="ScratchCircle" type="Node2D" unique_id=1433075271]
 script = ExtResource("1_f8qf7")
 curr_radius = 400.0
 max_shoots = -1
+default_level = 3
 background_texture = ExtResource("card_under_art")
 card_frame_texture = ExtResource("card_frame_art")
 card_title = "Hot Sevens"
@@ -49,69 +46,6 @@ material = SubResource("ShaderMaterial_bg")
 texture = ExtResource("card_under_art")
 
 [node name="Prizes" type="Node2D" parent="." unique_id=1571220427]
-
-[node name="PrizeAmount" parent="Prizes" unique_id=1999000111 instance=ExtResource("20_amount")]
-
-[node name="Prize" parent="Prizes" unique_id=1504527797 instance=ExtResource("5_ao4h1")]
-position = Vector2(-178, -34)
-scale = Vector2(2, 2)
-frame = 2
-size = Vector2(2, 2)
-bad = true
-glow_color = Color(0.69803923, 0, 0.11372549, 1)
-
-[node name="Prize5" parent="Prizes" unique_id=1431807638 instance=ExtResource("5_ao4h1")]
-position = Vector2(195, 226)
-scale = Vector2(1.8, 1.8)
-frame = 2
-size = Vector2(1.8, 1.8)
-bad = true
-glow_color = Color(0.69803923, 0, 0.11372549, 1)
-
-[node name="Prize12" parent="Prizes" unique_id=637415890 instance=ExtResource("5_ao4h1")]
-position = Vector2(-19, 125)
-scale = Vector2(2, 2)
-frame = 2
-size = Vector2(2, 2)
-bad = true
-glow_color = Color(0.69803923, 0, 0.11372549, 1)
-
-[node name="Prize10" parent="Prizes" unique_id=840534234 instance=ExtResource("5_ao4h1")]
-position = Vector2(-130, -234.00002)
-scale = Vector2(3, 3)
-frame = 2
-size = Vector2(3, 3)
-bad = true
-glow_color = Color(0.69803923, 0, 0.11372549, 1)
-
-[node name="Prize2" parent="Prizes" unique_id=511138707 instance=ExtResource("5_ao4h1")]
-position = Vector2(20, -112)
-scale = Vector2(2, 2)
-frame = 1
-size = Vector2(2, 2)
-glow_color = Color(1, 1, 1, 1)
-
-[node name="Prize9" parent="Prizes" unique_id=1163826514 instance=ExtResource("5_ao4h1")]
-position = Vector2(125, -194)
-scale = Vector2(2, 2)
-frame = 2
-size = Vector2(2, 2)
-bad = true
-glow_color = Color(0.69803923, 0, 0.11372549, 1)
-
-[node name="Prize3" parent="Prizes" unique_id=1435180995 instance=ExtResource("5_ao4h1")]
-position = Vector2(267, -55)
-scale = Vector2(3, 3)
-frame = 1
-size = Vector2(3, 3)
-glow_color = Color(1, 1, 1, 1)
-
-[node name="Prize4" parent="Prizes" unique_id=575650863 instance=ExtResource("5_ao4h1")]
-position = Vector2(-193.00002, 181)
-scale = Vector2(2.5, 2.5)
-frame = 1
-size = Vector2(2.5, 2.5)
-glow_color = Color(1, 1, 1, 1)
 
 [node name="CoverSprite" type="Sprite2D" parent="." unique_id=202632716]
 visible = false

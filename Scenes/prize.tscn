@@ -39,7 +39,7 @@ movement = SubResource("MovementBehavior_default")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1776774476]
 material = SubResource("ShaderMaterial_glow")
 texture = ExtResource("2_5dl8r")
-hframes = 3
+hframes = 6
 
 [node name="RevealEffect" type="CPUParticles2D" parent="." unique_id=231403694]
 emitting = false

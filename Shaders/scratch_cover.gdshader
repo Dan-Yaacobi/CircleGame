@@ -11,10 +11,13 @@ shader_type canvas_item;
 
 // The foil's mid tone; the highlights and shadows are derived from it.
 uniform vec4 cover_color : source_color = vec4(0.55, 0.57, 0.62, 1.0);
-uniform float edge_softness : hint_range(0.0, 0.1) = 0.015;  // fraction of the cover's width
 uniform float card_extent = 350.0;  // ScratchCircle.curr_radius
 
 group_uniforms Foil;
+// What's stamped into the foil: 0 = diamond lines, then one per ability stat
+// (set by AbilityScratch): 1 = clovers, 2 = growing rings, 3 = chevrons.
+uniform int pattern : hint_range(0, 3) = 0;
+uniform float pattern_spacing = 112.0;  // card px between stamped shapes
 // Card px per foil "pixel", so the foil is as chunky as the card art.
 uniform float pixel_size : hint_range(1.0, 16.0, 1.0) = 4.0;
 // Brightness bands the foil is quantized to (fewer = more pixel-art).
@@ -81,14 +84,44 @@ float emboss_line(vec2 q) {
 	return step(0.5 - w, max(f.x, f.y));
 }
 
+// Clovers: four leaves around the middle, and a stem.
+float clover(vec2 c) {
+	vec2 a = abs(c);
+	float leaf = step(length(a - vec2(0.16)), 0.14);
+	float stem = step(abs(c.x - c.y * 0.35), 0.03) * step(0.0, c.y) * step(c.y, 0.45);
+	return max(leaf, stem);
+}
+
+// Rings growing out of a dot.
+float rings(vec2 c) {
+	float r = length(c);
+	return max(step(r, 0.08), max(step(abs(r - 0.21), 0.035), step(abs(r - 0.37), 0.05)));
+}
+
+// A pair of arrowheads racing to the right.
+float chevrons(vec2 c) {
+	float x = c.x + abs(c.y);
+	float bars = max(step(abs(x - 0.02), 0.065), step(abs(x - 0.27), 0.065));
+	return bars * step(abs(c.y), 0.27);
+}
+
+// 1 where the foil is stamped, 0 elsewhere.
+float stamped(vec2 q) {
+	if (pattern == 0) {
+		return emboss_line(q);
+	}
+	vec2 p = q / pattern_spacing;
+	p.x += 0.5 * mod(floor(p.y), 2.0);  // every other row shifted half a step
+	vec2 c = fract(p) - 0.5;
+	return pattern == 1 ? clover(c) : (pattern == 2 ? rings(c) : chevrons(c));
+}
+
 void fragment() {
 	vec2 local_px = (UV - 0.5) * 2.0 * card_extent;
-	float soft_px = edge_softness * 2.0 * card_extent;
-	float boundary_alpha = 1.0 - smoothstep(-soft_px, 0.0, card_sdf(local_px));
-
 	// Snap to the foil's pixel grid.
 	vec2 q = (floor(local_px / pixel_size) + 0.5) * pixel_size;
 	float px = pixel_size;
+	float boundary_alpha = step(card_sdf(q), 0.0);
 
 	float cov = covered_at(TEXTURE, q);
 	if (cov < 0.5) {
@@ -107,7 +140,11 @@ void fragment() {
 		float band = smoothstep(sheen_width, 0.0, abs(phase - 0.5));
 		float band2 = smoothstep(sheen_width * 0.35, 0.0, abs(fract(phase + 0.09) - 0.5));
 		v += band * sheen_strength + band2 * sheen_strength * 0.6;
-		v += emboss_strength * (emboss_line(q - px * vec2(1.0, 1.0)) - emboss_line(q));  // highlight + groove
+		float stamp = stamped(q);
+		v += emboss_strength * (stamped(q - px * vec2(1.0, 1.0)) - stamp);  // highlight + groove
+		if (pattern != 0) {
+			v -= emboss_strength * stamp;  // solid shapes read as a darker print
+		}
 		v += light_strength * smoothstep(light_radius, 0.0, length(q - light_pos));
 
 		// --- Edges: the card's rim and the torn edges of scratches ---

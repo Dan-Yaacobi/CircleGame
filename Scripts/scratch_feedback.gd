@@ -2,9 +2,10 @@ class_name ScratchFeedback extends Node2D
 
 ## All the juice for scratching a card: foil shavings and a scratchy sound
 ## while the coin tears through foil, a clink or a dull thud on landing
-## (did that flick find anything?), and for a revealed prize a chime or a
-## buzz, a shockwave, a flash, a hitstop and the icon flying up into its
-## slot on the card. Made at runtime by ScratchCircle, as its child.
+## (did that flick find anything?), and for a revealed symbol a chime or a
+## buzz, a shockwave, a flash, a hitstop, the icon flying up into its slot
+## and its coins flying into the pot. Made at runtime by ScratchCircle, as
+## its child.
 ##
 ## Every sound is synthesized here, so there are no audio files to manage.
 
@@ -27,11 +28,13 @@ const FOIL_COLORS: Array[Color] = [
 	Color(0.62, 0.64, 0.7), Color(0.78, 0.8, 0.85), Color(0.9, 0.92, 0.96), Color(0.5, 0.52, 0.58), Color(1, 1, 1)]
 const GOLD := Color(1.0, 0.85, 0.3)
 const RED := Color(0.95, 0.18, 0.2)
-const SILVER_TEXT := Color(0.88, 0.9, 0.96)
+const COIN: Texture2D = preload("res://Assets/Menu/MoneyCoin.png")
+const MAX_COINS := 10  # coins that fly per symbol; big prizes share them out
 
 var level: ScratchCircle
 var player: Player
 var card_frame: CardFrame
+var shavings_tint := Color.WHITE  # multiplies the shavings, for colored foil
 
 var _shavings: FoilShavings
 var _dust: CPUParticles2D
@@ -42,10 +45,9 @@ var _scratch_level: float = 0.0  # smoothed 0..1 scratch intensity
 var _scratch_target: float = 0.0
 
 # What the current flick has done so far, judged when it lands.
-var _flick_px: int = 0
+var _flick_px: float = 0.0
 var _flick_hits: int = 0
-var _flick_start_fraction: float = 0.0
-var _found_counts: Dictionary[int, int] = {}
+var _lost_pot: bool = false  # busted: coins still in the air land nowhere
 
 static var _sounds: Dictionary = {}
 
@@ -95,9 +97,10 @@ func _process(delta: float) -> void:
 
 # --- While scratching ---------------------------------------------------
 
-## Called every physics tick the coin is sliding; new_px = mask pixels of
-## foil it just tore off (0 over already-scratched card).
-func on_scratch(world_pos: Vector2, new_px: int, brush_radius: float) -> void:
+## Called every physics tick the coin is sliding; new_px = how much
+## foil it just tore off (0 over already-scratched card), in 1/96ths of the
+## card squared.
+func on_scratch(world_pos: Vector2, new_px: float, brush_radius: float) -> void:
 	_flick_px += new_px
 	if new_px <= 0:
 		return
@@ -107,13 +110,12 @@ func on_scratch(world_pos: Vector2, new_px: int, brush_radius: float) -> void:
 	for i in count:
 		var dir := (back.rotated(randf_range(-1.3, 1.3)) + Vector2(0, -0.4)).normalized()
 		var at := world_pos + Vector2.from_angle(randf() * TAU) * brush_radius * randf_range(0.3, 1.0)
-		_shavings.emit(at, dir * randf_range(120.0, 380.0), FOIL_COLORS.pick_random())
+		_shavings.emit(at, dir * randf_range(120.0, 380.0), FOIL_COLORS.pick_random() * shavings_tint)
 
 
 func _on_launched(_charged: bool) -> void:
-	_flick_px = 0
+	_flick_px = 0.0
 	_flick_hits = 0
-	_flick_start_fraction = level.scratched_fraction()
 	_play("whoosh", randf_range(0.9, 1.15), -10.0)
 
 
@@ -131,54 +133,99 @@ func _on_landed(_came_back: bool) -> void:
 		_play("thud", randf_range(0.9, 1.1))
 		_dust.global_position = pos
 		_dust.restart()
-		_popup(pos + Vector2(0, -50), "miss", Color(0.6, 0.6, 0.65), 58, 0.6)
 		return
 	_play("clink", randf_range(0.9, 1.05))
-	var gained := (level.scratched_fraction() - _flick_start_fraction) * 100.0
-	if gained >= 0.5:
-		_popup(pos + Vector2(0, -56), "+%d%%" % roundi(gained), SILVER_TEXT, 67, 0.75)
 
 
 # --- Something revealed --------------------------------------------------
 
-## A symbol prize was scratched off. count = how many of that symbol (or
-## how many skulls) have been found, this one included.
-func on_prize(prize: Node2D, bad: bool, id: int, count: int, needed: int) -> void:
+## A symbol was scratched off. count = how many of its kind (or how many
+## skulls) have been found, this one included. new_bonus = the pot's
+## multiplier if this find raised it, otherwise 0.
+func on_prize(prize: Prize, count: int, to_lose: int, new_bonus: int) -> void:
 	_flick_hits += 1
 	var pos := prize.global_position
-	var color := RED if bad else GOLD
-	_ring(pos, color, 200.0 if bad else 170.0)
+	var color := RED if prize.bad else GOLD
+	_ring(pos, color, 200.0 if prize.bad else 170.0)
 	_screen_flash(color)
-	if bad:
+	if prize.bad:
 		_play("buzz", 1.0)
-		_popup(pos + Vector2(0, -80), "SKULL! %d/%d" % [count, needed], RED, 94, 1.1)
+		_popup(pos + Vector2(0, -80), "SKULL! %d/%d" % [count, to_lose], RED, 94, 1.1)
 		player.add_shake(Vector2.ZERO, skull_shake, 0.35)
 		_hitstop(skull_hitstop)
 		_spark_burst(pos, RED, 26)
 	else:
-		# Each one of a set chimes higher: 1, 2, 3 — like climbing a scale.
+		# Each one of a kind chimes higher, like climbing a scale.
 		_play("chime", [1.0, 1.26, 1.5, 2.0][clampi(count - 1, 0, 3)])
-		var text := "MATCH!" if count >= needed else "%d/%d" % [count, needed]
-		_popup(pos + Vector2(0, -80), text, GOLD, 100 if count >= needed else 88, 1.0)
-		player.add_shake(Vector2.ZERO, prize_shake, 0.18)
+		_popup(pos + Vector2(0, -80), "+$%d" % prize.value, GOLD, 100, 1.0)
+		if new_bonus > 0:
+			var alike := Pot.set_bonus(count) > 1 and not prize.wild and level.pot.wilds == 0
+			var text := "%d ALIKE! x%d" % [count, Pot.set_bonus(count)] if alike else "WILD SET! x%d" % new_bonus
+			_popup(pos + Vector2(0, -190), text, Color.WHITE, 110, 1.4)
+			_play("kaching")
+		player.add_shake(Vector2.ZERO, prize_shake * (1.6 if new_bonus > 0 else 1.0), 0.18)
 		_hitstop(prize_hitstop)
 		_spark_burst(pos, GOLD, 22)
-		card_frame.flash_lights()
-	_fly_to_slot(prize, bad, id)
+		card_frame.flash_lights(1.4 if new_bonus > 0 else 0.8)
+		_fly_coins(pos, prize.value)
+	_fly_to_slot(prize)
 
 
-## The hidden $ badge was scratched off.
-func on_badge(badge: Node2D, amount: int) -> void:
-	_flick_hits += 1
-	var pos := badge.global_position
-	_play("kaching", 1.0)
-	_ring(pos, Color(0.5, 1.0, 0.55), 220.0)
-	_screen_flash(Color(0.5, 1.0, 0.5))
-	_popup(pos + Vector2(0, -90), "$%d!" % amount, Color(0.55, 1.0, 0.55), 121, 1.2)
-	_spark_burst(pos, GOLD, 36)
-	player.add_shake(Vector2.ZERO, prize_shake * 1.4, 0.25)
-	_hitstop(prize_hitstop * 1.3)
-	card_frame.flash_lights(1.2)
+## An ability did something: its name pops up where it happened.
+func announce(text: String, world_pos: Vector2, color: Color) -> void:
+	_popup(world_pos + Vector2(0, -120), text, color, 84, 1.2)
+	_play("pop", 1.2)
+
+
+## Big Bang: a blast this many px wide each way.
+func blast(world_pos: Vector2, radius: float) -> void:
+	_ring(world_pos, AbilityType.STAT_COLORS[AbilityType.Stat.SIZE], radius)
+	_spark_burst(world_pos, AbilityType.STAT_COLORS[AbilityType.Stat.SIZE], 60)
+	_popup(world_pos + Vector2(0, 90), "BIG BANG!", AbilityType.STAT_COLORS[AbilityType.Stat.SIZE], 110, 1.4)
+	_play("thud", 0.7)
+	player.add_shake(Vector2.ZERO, skull_shake, 0.35)
+
+
+## Three skulls: the pot is lost.
+func on_bust() -> void:
+	_lost_pot = true
+	card_frame.empty_pot()
+	_slot_sparkle(card_frame.pot_mouth(), RED)
+
+
+# The symbol's worth bursts out as coins that arc into the pot one by one.
+func _fly_coins(world_pos: Vector2, amount: int) -> void:
+	var count := mini(amount, MAX_COINS)
+	var from := get_viewport().get_canvas_transform() * world_pos
+	var to := card_frame.pot_mouth()
+	for i in count:
+		@warning_ignore("integer_division")
+		var worth := amount * (i + 1) / count - amount * i / count  # adds up to amount
+		var coin := TextureRect.new()
+		coin.texture = COIN
+		coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		coin.size = Vector2.ONE * 72.0
+		coin.pivot_offset = coin.size / 2.0
+		_overlay.add_child(coin)
+		var burst := from + Vector2.from_angle(randf() * TAU) * randf_range(50.0, 130.0)
+		var lift := Vector2(lerpf(burst.x, to.x, 0.6) + randf_range(-90, 90), to.y - randf_range(60.0, 180.0))
+		var spin := randf_range(8.0, 14.0)
+		var arc := func(t: float) -> void:
+			coin.position = burst.lerp(lift, t).lerp(lift.lerp(to, t), t) - coin.size / 2.0
+			coin.scale = Vector2(cos(t * spin), 1.0) * lerpf(1.0, 0.7, t)  # flips as it flies
+		coin.position = from - coin.size / 2.0
+		var tween := create_tween().set_ignore_time_scale()
+		tween.tween_property(coin, "position", burst - coin.size / 2.0, 0.16) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_interval(0.04 * i)
+		tween.tween_method(arc, 0.0, 1.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		tween.tween_callback(func():
+			coin.queue_free()
+			if _lost_pot:
+				return
+			card_frame.add_to_pot(worth)
+			_play("clink", 1.1 + 0.05 * i, -9.0))
 
 
 func on_result(won: bool) -> void:
@@ -188,16 +235,13 @@ func on_result(won: bool) -> void:
 
 
 # The found icon leaps off the card and drops into its slot on the panel.
-func _fly_to_slot(prize: Node2D, bad: bool, id: int) -> void:
-	var slot := card_frame.reserve_slot(id, bad)
+func _fly_to_slot(prize: Prize) -> void:
+	var bad := prize.bad
+	var slot := card_frame.reserve_slot(prize.frame, bad)
 	if not slot:
 		return
-	var icon := CardFrame._icon_of(prize as Prize)
-	if not icon:
-		card_frame.fill_slot(slot)
-		return
 	var flyer := TextureRect.new()
-	flyer.texture = icon
+	flyer.texture = CardFrame.icon_for(prize.frame)
 	flyer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	flyer.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	flyer.mouse_filter = Control.MOUSE_FILTER_IGNORE

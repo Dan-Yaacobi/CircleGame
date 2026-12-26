@@ -6,6 +6,7 @@ shader_type canvas_item;
 // The shape itself comes from card_shape.gdshaderinc (set by the level).
 uniform vec2 circle_center;  // card center in the sprite's own UV space, 0-1
 uniform vec2 texture_size;   // size of the background texture in pixels
+uniform float pixel_size = 4.0;  // the edge is cut in steps this big, like the foil's
 uniform float edge_softness : hint_range(0.0, 50.0) = 2.0;
 
 // Artwork framing — how the image sits inside that fixed boundary.
@@ -15,7 +16,7 @@ uniform float image_rotation = 0.0;  // radians
 
 void fragment() {
 	vec2 local_px = (UV - circle_center) * texture_size;
-	float alpha = 1.0 - smoothstep(-edge_softness, edge_softness, card_sdf(local_px));
+	float alpha = 1.0 - smoothstep(-edge_softness, edge_softness, card_sdf((floor(local_px / pixel_size) + 0.5) * pixel_size));
 
 	vec2 uv = UV - 0.5;
 	uv /= image_zoom;

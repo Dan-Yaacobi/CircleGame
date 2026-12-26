@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Level1.tscn" id="1_level"]
+[ext_resource type="Script" path="res://Scripts/bonus_card.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/FrameStar.png" id="3_frame"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/UnderStar.png" id="4_under"]
+
+[node name="BonusCard" instance=ExtResource("1_level")]
+script = ExtResource("2_script")
+background_texture = ExtResource("4_under")
+card_frame_texture = ExtResource("3_frame")
+card_title = "Bonus Card"
+next_level = null

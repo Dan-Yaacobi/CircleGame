@@ -1,15 +1,22 @@
 [gd_resource type="Resource" script_class="CardType" format=3]
 
 [ext_resource type="Script" path="res://Scripts/card_type.gd" id="1_card"]
-[ext_resource type="Texture2D" path="res://Assets/Menu/CardMedium.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/CardMedium.png" id="i_circle"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/CardMediumSquare.png" id="i_square"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/CardMediumHeart.png" id="i_heart"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/CardMediumStar.png" id="i_star"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/FrameMedium.png" id="3_frame"]
+[ext_resource type="Texture2D" path="res://Assets/Cards/UnderMedium.png" id="4_under"]
 
 [resource]
 script = ExtResource("1_card")
 display_name = "Medium"
-description = "3 prizes, 5 skulls"
 price = 10
-prize_min = 10
-prize_max = 50
-icon = ExtResource("2_icon")
+level = 3
+size = 1.0
 color = Color(1, 0.75, 0.3, 1)
-level_scene = "res://Scenes/Levels/Level2.tscn"
+level_scene = "res://Scenes/Levels/Level1.tscn"
+icons = Dictionary[StringName, Texture2D]({&"circle": ExtResource("i_circle"), &"square": ExtResource("i_square"), &"heart": ExtResource("i_heart"), &"star": ExtResource("i_star")})
+title = "Hot Sevens"
+frame = ExtResource("3_frame")
+background = ExtResource("4_under")

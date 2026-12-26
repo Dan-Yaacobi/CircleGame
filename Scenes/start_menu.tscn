@@ -8,35 +8,33 @@
 [ext_resource type="Resource" path="res://Resources/Coins/lucky_cat.tres" id="6_cat"]
 [ext_resource type="Resource" path="res://Resources/Coins/clover.tres" id="7_clover"]
 [ext_resource type="Resource" path="res://Resources/Coins/cursed.tres" id="8_cursed"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/MoneyCoin.png" id="10_gold"]
 [ext_resource type="Theme" path="res://Resources/menu_theme.tres" id="9_theme"]
+[ext_resource type="Script" path="res://Scripts/pixel_box.gd" id="pixel_box"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_bar_bg"]
+[sub_resource type="StyleBox" id="StyleBox_bar_bg"]
+script = ExtResource("pixel_box")
 bg_color = Color(0, 0, 0, 0.5)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+border = 0
+corner = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_speed"]
+[sub_resource type="StyleBox" id="StyleBox_speed"]
+script = ExtResource("pixel_box")
 bg_color = Color(0.35, 0.75, 1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+border_color = Color(0.35, 0.75, 1, 1)
+corner = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_size"]
+[sub_resource type="StyleBox" id="StyleBox_size"]
+script = ExtResource("pixel_box")
 bg_color = Color(1, 0.6, 0.25, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+border_color = Color(1, 0.6, 0.25, 1)
+corner = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_luck"]
+[sub_resource type="StyleBox" id="StyleBox_luck"]
+script = ExtResource("pixel_box")
 bg_color = Color(0.4, 0.95, 0.45, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+border_color = Color(0.4, 0.95, 0.45, 1)
+corner = 2
 
 [node name="StartMenu" type="Control"]
 layout_mode = 3
@@ -81,15 +79,6 @@ scale = Vector2(1.75, 1.75)
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Center/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
-theme_override_colors/font_outline_color = Color(0.25, 0.08, 0.05, 1)
-theme_override_constants/outline_size = 14
-theme_override_font_sizes/font_size = 67
-text = "Choose Your Coin"
-horizontal_alignment = 1
-
 [node name="Picker" type="HBoxContainer" parent="Center/VBox"]
 layout_mode = 2
 alignment = 1
@@ -123,15 +112,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 48
 text = "Copper Penny"
-horizontal_alignment = 1
-
-[node name="Description" type="Label" parent="Center/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 28
-text = "Reliable all-rounder."
 horizontal_alignment = 1
 
 [node name="Stats" type="GridContainer" parent="Center/VBox"]
@@ -194,8 +174,9 @@ custom_minimum_size = Vector2(240, 60)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 size_flags_horizontal = 4
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 39
-text = "Choose"
+text = "Play"
 
 [node name="AimToggle" type="CheckButton" parent="Center/VBox"]
 layout_mode = 2
@@ -205,4 +186,28 @@ On: hold to aim with the mouse, release to flick along the line."
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 28
-text = "Aim Shot (hold to aim)"
+text = "Aim Shot"
+
+[node name="Gold" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 700.0
+offset_bottom = 116.0
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="Gold"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+texture = ExtResource("10_gold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Gold"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 72
+text = "0"

@@ -6,25 +6,19 @@
 [ext_resource type="Resource" path="res://Resources/Cards/medium.tres" id="4_medium"]
 [ext_resource type="Resource" path="res://Resources/Cards/hard.tres" id="5_hard"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/money_hud.tscn" id="6_hud"]
-[ext_resource type="Resource" path="res://Resources/Cards/square.tres" id="7_square"]
-[ext_resource type="Resource" path="res://Resources/Cards/heart.tres" id="8_heart"]
-[ext_resource type="Resource" path="res://Resources/Cards/star.tres" id="9_star"]
+[ext_resource type="Script" path="res://Scripts/ability_list.gd" id="al"]
+[ext_resource type="Script" path="res://Scripts/pixel_box.gd" id="pixel_box"]
+[ext_resource type="Theme" path="res://Resources/menu_theme.tres" id="menu_theme"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_broke"]
+[sub_resource type="StyleBox" id="StyleBox_broke"]
+script = ExtResource("pixel_box")
 content_margin_left = 32.0
 content_margin_top = 24.0
 content_margin_right = 32.0
 content_margin_bottom = 24.0
 bg_color = Color(0.1, 0.05, 0.08, 0.95)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
 border_color = Color(0.9, 0.25, 0.3, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+corner = 5
 
 [node name="Shop" type="Control"]
 layout_mode = 3
@@ -33,8 +27,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("menu_theme")
 script = ExtResource("1_shop")
-cards = Array[Resource]([ExtResource("3_easy"), ExtResource("7_square"), ExtResource("4_medium"), ExtResource("8_heart"), ExtResource("9_star"), ExtResource("5_hard")])
+cards = Array[Resource]([ExtResource("3_easy"), ExtResource("4_medium"), ExtResource("5_hard")])
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
@@ -61,21 +56,12 @@ color = Color(0, 0, 0, 0.25)
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 0
 offset_right = 617.143
-offset_bottom = 1097.143
+offset_bottom = 690.0
 scale = Vector2(1.75, 1.75)
 
 [node name="VBox" type="VBoxContainer" parent="Center"]
 layout_mode = 2
 theme_override_constants/separation = 20
-
-[node name="Title" type="Label" parent="Center/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
-theme_override_colors/font_outline_color = Color(0.25, 0.08, 0.05, 1)
-theme_override_constants/outline_size = 14
-theme_override_font_sizes/font_size = 73
-text = "Scratch Card Stand"
-horizontal_alignment = 1
 
 [node name="CardRow" type="GridContainer" parent="Center/VBox"]
 layout_mode = 2
@@ -89,7 +75,7 @@ offset_left = 24.0
 offset_top = 24.0
 scale = Vector2(1.75, 1.75)
 
-[node name="ChangeCoinButton" type="Button" parent="."]
+[node name="CashOutButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -100,7 +86,7 @@ offset_right = -24.0
 offset_bottom = 101.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 53
-text = "Change Coin"
+text = "Cash Out"
 
 [node name="HowToPlayButton" type="Button" parent="."]
 layout_mode = 1
@@ -115,22 +101,43 @@ grow_horizontal = 0
 theme_override_font_sizes/font_size = 53
 text = "How to Play"
 
-[node name="BrokePanel" type="CenterContainer" parent="."]
+[node name="RoundLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 112.0
+offset_right = 400.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 56
+text = "Round 1"
+
+[node name="AbilityList" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 1130.0
+offset_right = 1030.0
+offset_bottom = 1700.0
+mouse_filter = 2
+script = ExtResource("al")
+
+[node name="EndPanel" type="CenterContainer" parent="."]
 layout_mode = 0
 offset_right = 617.143
 offset_bottom = 1097.143
 scale = Vector2(1.75, 1.75)
 visible = false
 
-[node name="VBox" type="VBoxContainer" parent="BrokePanel"]
+[node name="VBox" type="VBoxContainer" parent="EndPanel"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Background" type="PanelContainer" parent="BrokePanel/VBox"]
+[node name="Background" type="PanelContainer" parent="EndPanel/VBox"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_broke")
 
-[node name="Message" type="Label" parent="BrokePanel/VBox/Background"]
+[node name="Message" type="Label" parent="EndPanel/VBox/Background"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.5, 0.5, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -139,8 +146,14 @@ theme_override_font_sizes/font_size = 56
 text = "You're out of money!"
 horizontal_alignment = 1
 
-[node name="StartOverButton" type="Button" parent="BrokePanel/VBox"]
+[node name="EndButton" type="Button" parent="EndPanel/VBox"]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 39
-text = "Start Over ($20)"
+text = "New Run"
+
+[node name="KeepPlayingButton" type="Button" parent="EndPanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 39
+text = "Keep Playing"

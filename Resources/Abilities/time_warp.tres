@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/ability_type.gd" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+id = &"time_warp"
+display_name = "Time Warp"
+description = "Moving symbols are {x} slower."
+stat = 2
+rarity = 1
+percent = true
+weak = 0.2
+strong = 0.7
+per_level = 0.07
+maximum = 0.9

@@ -21,7 +21,6 @@ shader_parameter/image_rotation = 0.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cover"]
 shader = ExtResource("6_covershader")
 shader_parameter/cover_color = Color(0.55, 0.57, 0.62, 1)
-shader_parameter/edge_softness = 0.015
 
 [node name="ScratchCircle" type="Node2D" unique_id=1433075271]
 script = ExtResource("1_k0a1a")

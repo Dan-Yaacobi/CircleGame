@@ -6,8 +6,8 @@ extends Node
 
 enum Step { FLICK, REVERSE, CHARGE, GOAL, DONE }
 
-## Free card used for the first run, so the $ badge shows and pays its
-## prize like a real card. Replays are practice only (no payout).
+## Free card used for the first run, so it pays like a real card. Replays
+## are practice only (no payout).
 const TUTORIAL_CARD: CardType = preload("res://Resources/Cards/tutorial.tres")
 
 @onready var panel: Control = $UI/Panel
@@ -23,12 +23,10 @@ var _judging_flick: bool = false
 
 
 func _enter_tree() -> void:
-	# Must be set before the level's children (e.g. the $ badge) read it in
-	# their _ready.
+	# Must be set before the level reads it in its _ready.
 	pays_reward = not GlobalVariables.tutorial_done
 	if pays_reward:
 		GlobalVariables.current_card = TUTORIAL_CARD
-		GlobalVariables.current_prize = TUTORIAL_CARD.roll_prize()
 	else:
 		GlobalVariables.current_card = null
 
@@ -44,22 +42,19 @@ func _ready() -> void:
 	for node in level.prizes.get_children():
 		if node is Prize:
 			node.prize_revealed.connect(func(_bad, _id): _refresh_goal.call_deferred())
-		elif node is PrizeAmount:
-			node.amount_revealed.connect(func(_amount): _refresh_goal.call_deferred())
 
 	_fit_to_card()
-	level.next_level_button.text = "Go to the Stand"
+	level.next_level_button.text = "Continue"
 	skip_button.pressed.connect(_finish)
 	_show_step()
 
 
 # Prints the tutorial onto the card: its text takes the how-to-play panel's
-# place, and Skip becomes the ticket on the prize plaque (where the claim
-# button appears at the end).
+# place, and Skip covers the cash out ticket until the last step.
 func _fit_to_card() -> void:
 	var frame := level.card_frame
 	frame.set_rules_visible(false)
-	frame.plaque_label.hide()
+	frame.cash_out_button.hide()
 	var rules_rect := Rect2(frame.rules.position, frame.rules.size)
 	panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	panel.position = rules_rect.position
@@ -122,11 +117,23 @@ func _enter(new_step: Step) -> void:
 	if step == Step.DONE:
 		GlobalVariables.mark_tutorial_done()
 		skip_button.hide()
-		if pays_reward:
-			level.next_level_button.text = "+$%d  Go to the Stand" % GlobalVariables.current_prize
-		else:
-			level.next_level_button.text = "Go to the Stand"
+		_name_exit_button()
 	_show_step()
+	if step == Step.GOAL:
+		skip_button.hide()
+		if not level.ended:
+			level.card_frame.cash_out_button.show()
+
+
+# The level writes its own text on the button when it shows the result.
+func _name_exit_button() -> void:
+	while not level.next_level_button.visible:
+		await get_tree().process_frame
+	level.card_frame.stamp.hide()  # it would land on top of the closing text
+	if pays_reward and level.payout > 0:
+		level.next_level_button.text = "+$%d  Continue" % level.payout
+	else:
+		level.next_level_button.text = "Continue"
 
 
 func _show_step() -> void:
@@ -135,7 +142,7 @@ func _show_step() -> void:
 		Step.FLICK:
 			text_label.text = "Your coin rolls around the edge of the card.\n\nClick (or press Space) to flick it across!"
 		Step.REVERSE:
-			text_label.text = "Nice! The coin scratches everything it slides over.\n\nFlick again, and click WHILE it's sliding to bring it back to where it started."
+			text_label.text = "Flick again, and click WHILE it's sliding to bring it back to where it started."
 		Step.CHARGE:
 			if GlobalVariables.aim_mode:
 				text_label.text = "Hold the button to aim - move the mouse to steer the line, then release to flick that way.\n\nUse it to line up your shots."
@@ -146,26 +153,20 @@ func _show_step() -> void:
 			return
 		Step.DONE:
 			step_label.text = "Tutorial complete!"
-			text_label.text = "Buy cards at the stand. Harder cards pay more, and luckier coins roll bigger prizes."
-			if pays_reward:
-				text_label.text = "You won $%d!\n\n" % GlobalVariables.current_prize + text_label.text
-			else:
-				text_label.text += "\n\n(Practice run - the reward only pays once.)"
+			text_label.text = "Buy cards at the stand. Better cards hold more money and more skulls."
 	_pop()
 
 
-# The last step's text tracks progress: 3 matching symbols + the $ badge.
+# The last step teaches the pot, and tracks what's in it.
 func _refresh_goal() -> void:
-	if step != Step.GOAL:
+	if step != Step.GOAL or level.ended:
 		return
-	var best := 0
-	for count in level.prize_found.values():
-		best = maxi(best, count)
-	var badge_found := level.prize_amount_node == null or level.prize_amount_node.revealed
 	var lines := PackedStringArray()
-	lines.append("Win the card:\n- 3 matching symbols (%d/3)" % mini(best, 3))
-	lines.append("- the $ badge %s" % ("(found!)" if badge_found else "(your prize)"))
-	lines.append("\nAvoid skulls: 3 and you lose the card.")
+	if level.pot.value == 0:
+		lines.append("Scratch off the cherries: each one adds money to your pot!")
+	else:
+		lines.append("$%d in the pot! Three of a kind doubles it." % level.pot.value)
+	lines.append("\n3 skulls and you lose it all. Cash out any time to keep what you have.")
 	text_label.text = "\n".join(lines)
 	_pop()
 

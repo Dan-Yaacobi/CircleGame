@@ -3,6 +3,18 @@ class_name Prize extends Node2D
 
 signal prize_revealed(_bad: bool, id: int)
 
+const SKULL_FRAME: int = 2
+const TOUCH_REACH := 0.7  # how much of its radius counts for the coin going over it
+const FOUND_OPACITY := 0.35
+
+## Which good symbol this is; sets its picture. Leave empty on a skull.
+@export var type: PrizeType:
+	set(value):
+		type = value
+		if type:
+			frame = type.frame
+## Dollars it adds to the pot when revealed. Unused on a skull.
+@export var value: int = 1
 @export var frame: int:
 	set(value):
 		frame = value
@@ -13,6 +25,8 @@ signal prize_revealed(_bad: bool, id: int)
 		size = value
 		scale = value
 @export var bad: bool
+## Matches any other symbol (the Wild Card ability).
+@export var wild: bool = false
 
 @export_group("Glow")
 @export var glow_color: Color = Color(1.0, 0.85, 0.3, 1.0):
@@ -73,6 +87,7 @@ var _footprint_px_radius: float = -1.0
 
 var _movement_origin: Vector2
 var _movement_time: float = 0.0
+var pulled: float = 0.0  # px it has been moved by pull() so far
 
 func _ready() -> void:
 	sprite.frame = frame
@@ -96,23 +111,51 @@ func _process(delta: float) -> void:
 		_movement_time += delta
 		movement.apply(self, _movement_origin, _movement_time)
 
-# Called by the ScratchCircle each time the cover mask changes.
+## Shifts it, along with the path it moves on.
+func pull(offset: Vector2) -> void:
+	pulled += offset.length()
+	if movement and movement.type == MovementBehavior.Type.CIRCLE:
+		_movement_origin += offset.rotated(-_movement_time * movement.speed)
+	else:
+		_movement_origin += offset
+	position += offset
+
+
+## Blown off the card without counting as found.
+func destroy() -> void:
+	revealed = true
+	sprite.hide()
+	bad_reveal_effect.emitting = true
+
+
+## Whether a coin that slid from `from` to `to` (card px) went over it. A
+## graze doesn't count.
+func is_touched(from: Vector2, to: Vector2, coin_radius: float) -> bool:
+	var nearest := Geometry2D.get_closest_point_to_segment(position, from, to)
+	return position.distance_to(nearest) < coin_radius + footprint_radius() * TOUCH_REACH
+
+
+# Called by the ScratchCircle when a coin goes over it, or a blast hits it.
+# Being in the open is never enough by itself: a moving symbol can drift there.
 func try_complete_reveal(scratch_circle: Node) -> void:
 	if revealed:
 		return
 	var local_pos: Vector2 = scratch_circle.to_local(global_position)
-	var footprint: float = _footprint_radius()
+	var footprint: float = footprint_radius()
 	var fraction: float = scratch_circle.get_revealed_fraction(local_pos, footprint)
 	if fraction >= reveal_percentage:
 		revealed = true
 		prize_revealed.emit(bad, frame)
-		scratch_circle.reveal_area(local_pos, _scaled_finish_reveal_radius(footprint))
+		var bonus: float = 0.0 if bad else scratch_circle.find_radius_bonus
+		scratch_circle.reveal_area(local_pos, _scaled_finish_reveal_radius(footprint) * (1.0 + bonus))
 		if bad:
 			bad_reveal_effect.emitting = true
 		else:
 			reveal_effect.emitting = true
+		# Faded, so it can't be mistaken for one that's still to be found.
+		create_tween().tween_property(sprite.material, "shader_parameter/opacity", FOUND_OPACITY, 0.4).from(1.0).set_delay(0.5)
 
-func _footprint_radius() -> float:
+func footprint_radius() -> float:
 	if _footprint_px_radius < 0.0:
 		_footprint_px_radius = _measure_footprint_px_radius()
 	return _footprint_px_radius * max(scale.x, scale.y)

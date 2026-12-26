@@ -5,8 +5,9 @@
 
 [resource]
 script = ExtResource("1_coin")
+id = &"penny"
 display_name = "Copper Penny"
-description = "Reliable all-rounder."
+unlock_price = 0
 texture = ExtResource("2_tex")
 speed = 1.0
 size = 4.0

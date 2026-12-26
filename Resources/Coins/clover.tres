@@ -5,8 +5,9 @@
 
 [resource]
 script = ExtResource("1_coin")
+id = &"clover"
 display_name = "Four-Leaf"
-description = "Lucky, but on the small side."
+unlock_price = 350
 texture = ExtResource("2_tex")
 speed = 0.9
 size = 3.5

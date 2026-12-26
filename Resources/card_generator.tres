@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardGenerator" format=3]
+
+[ext_resource type="Script" path="res://Scripts/card_generator.gd" id="1_gen"]
+[ext_resource type="Script" path="res://Scripts/prize_type.gd" id="2_type"]
+[ext_resource type="Resource" path="res://Resources/Prizes/coal.tres" id="3_coal"]
+[ext_resource type="Resource" path="res://Resources/Prizes/cherry.tres" id="4_cherry"]
+[ext_resource type="Resource" path="res://Resources/Prizes/star.tres" id="5_star"]
+[ext_resource type="Resource" path="res://Resources/Prizes/diamond.tres" id="6_diamond"]
+[ext_resource type="Resource" path="res://Resources/Prizes/seven.tres" id="7_seven"]
+
+[resource]
+script = ExtResource("1_gen")
+prize_types = Array[ExtResource("2_type")]([ExtResource("3_coal"), ExtResource("4_cherry"), ExtResource("5_star"), ExtResource("6_diamond"), ExtResource("7_seven")])

@@ -2,22 +2,17 @@
 
 [ext_resource type="Script" path="res://Scripts/money_hud.gd" id="1_hud"]
 [ext_resource type="Texture2D" path="res://Assets/Menu/MoneyCoin.png" id="2_coin"]
+[ext_resource type="Script" path="res://Scripts/pixel_box.gd" id="pixel_box"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_hud"]
+[sub_resource type="StyleBox" id="StyleBox_hud"]
+script = ExtResource("pixel_box")
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 16.0
 content_margin_bottom = 6.0
 bg_color = Color(0.08, 0.06, 0.15, 0.85)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
 border_color = Color(1, 0.8, 0.3, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner = 4
 
 [node name="MoneyHUD" type="PanelContainer"]
 theme_override_styles/panel = SubResource("StyleBox_hud")

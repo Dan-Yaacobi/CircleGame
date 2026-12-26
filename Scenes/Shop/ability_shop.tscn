@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/ability_shop.gd" id="1_shop"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/ShopBG.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/money_hud.tscn" id="6_hud"]
+[ext_resource type="Theme" path="res://Resources/menu_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://Scripts/ability_list.gd" id="al"]
+
+[node name="AbilityShop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shop")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_right = 617.143
+offset_bottom = 690.0
+scale = Vector2(1.75, 1.75)
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.08, 0.05, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 73
+text = "Abilities"
+horizontal_alignment = 1
+
+[node name="CardRow" type="GridContainer" parent="Center/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="MoneyHUD" parent="." instance=ExtResource("6_hud")]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+scale = Vector2(1.75, 1.75)
+
+[node name="RoundLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 112.0
+offset_right = 400.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 56
+text = "Round 1"
+
+[node name="AbilityList" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 1130.0
+offset_right = 1030.0
+offset_bottom = 1700.0
+mouse_filter = 2
+script = ExtResource("al")
+
+[node name="Warning" type="Label" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 1690.0
+offset_right = 1030.0
+offset_bottom = 1760.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 44
+text = ""
+horizontal_alignment = 1
+
+[node name="BonusButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 90.0
+offset_top = 1520.0
+offset_right = 990.0
+offset_bottom = 1670.0
+theme = ExtResource("theme")
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 48
+text = "FREE BONUS CARD"
+
+[node name="SkipButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 1770.0
+offset_right = 790.0
+offset_bottom = 1870.0
+theme = ExtResource("theme")
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 60
+text = "Skip"

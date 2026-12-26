@@ -5,8 +5,9 @@
 
 [resource]
 script = ExtResource("1_coin")
+id = &"cursed"
 display_name = "Cursed Coin"
-description = "Huge luck. Tiny and sluggish."
+unlock_price = 600
 texture = ExtResource("2_tex")
 speed = 0.7
 size = 3.0

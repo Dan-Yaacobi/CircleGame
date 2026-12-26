@@ -5,8 +5,9 @@
 
 [resource]
 script = ExtResource("1_coin")
+id = &"dime"
 display_name = "Silver Bolt"
-description = "Small and lightning fast."
+unlock_price = 50
 texture = ExtResource("2_tex")
 speed = 1.35
 size = 3.0

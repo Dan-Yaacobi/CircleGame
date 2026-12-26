@@ -22,6 +22,9 @@ uniform float pulse_amount : hint_range(0.0, 1.0) = 0.35;    // how much the pul
 uniform int ring_samples : hint_range(4, 32) = 10;           // angular resolution of the silhouette scan (cost knob)
 uniform float alpha_threshold : hint_range(0.0, 1.0) = 0.5;  // alpha above which a texel counts as "sprite"
 
+// Overall opacity: a symbol that was already found is faded (Prize).
+uniform float opacity : hint_range(0.0, 1.0) = 1.0;
+
 const float TAU_C = 6.28318530718;
 const int RADIUS_STEPS = 4;
 
@@ -70,5 +73,5 @@ void fragment() {
 		result = mix(glow, base, base.a);
 	}
 
-	COLOR = result;
+	COLOR = vec4(result.rgb, result.a * opacity);
 }

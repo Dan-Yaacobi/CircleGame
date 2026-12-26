@@ -10,6 +10,11 @@ signal landed(came_back: bool)  # came_back = reversed and returned to the rim i
 ## "charged" flick (used by the tutorial).
 const CHARGED_HOLD_TIME: float = 0.35
 var _charge_time: float = 0.0
+## A reverse click let go within this long of landing was only a reverse: it
+## doesn't fire the next flick.
+const HELD_LANDING_GRACE: float = 0.12
+var _reverse_held: bool = false  # the reverse click hasn't been let go yet
+var _hold_from_landing: bool = false  # this hold began as a reverse click
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -31,8 +36,8 @@ var _charge_time: float = 0.0
 
 @export_group("Launch")
 @export var launch_speed: float = 400.0  # top speed across the card
-## Px/sec² — how hard the flick accelerates the coin, and how fast it
-## brakes and turns around on a mid-flight reverse.
+## Px/sec² — how hard the flick accelerates the coin off the rim. A
+## mid-flight reverse skips this: it turns around at full speed at once.
 @export var launch_acceleration: float = 12000.0
 ## Speed the flick starts at, as a fraction of launch_speed (ease-in).
 @export_range(0.0, 1.0, 0.05) var launch_start_speed_factor: float = 0.45
@@ -93,7 +98,7 @@ var _charge_time: float = 0.0
 @export var reverse_spark_amount: int = 12
 @export var reverse_shake: float = 4.0
 @export_range(0.0, 2.0, 0.05) var reverse_flash: float = 0.9
-@export_range(0.0, 0.1, 0.005) var reverse_hitstop: float = 0.02
+@export_range(0.0, 0.1, 0.005) var reverse_hitstop: float = 0.0  # any freeze here delays the turn
 
 # How big the scratch-reveal brush is per unit of player_scale — calibrated
 # so the previous fixed default (reveal_radius=14 at scale=4) is unchanged.
@@ -218,7 +223,7 @@ func _process_through_center(delta: float) -> void:
 		var t := clampf(dist_to_rim / approach_distance, 0.0, 1.0)
 		top_speed *= lerpf(approach_speed_factor, 1.0, smoothstep(0.0, 1.0, t))
 
-	# Ease-in from the flick (and braking/turning on reverse).
+	# Ease-in from the flick.
 	_fly_speed = move_toward(_fly_speed, top_speed * _fly_sign, launch_acceleration * delta)
 
 	velocity = launch_dir * _fly_speed
@@ -264,6 +269,10 @@ func _snap_to_orbit() -> void:
 	if circle.has_method("bend_boundary"):
 		circle.bend_boundary(track_u)
 	_land_impact(normal, impact_speed)
+	# Still holding the click that reversed it: carry on as a normal hold.
+	if _reverse_held and can_act and Input.is_action_pressed("shoot"):
+		_begin_hold(true)
+	_reverse_held = false
 	landed.emit(_fly_sign < 0.0)
 
 
@@ -301,17 +310,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if state == State.THROUGH_CENTER:
 		if event.is_action_pressed("shoot"):
+			_reverse_held = true
 			_reverse()
+		elif event.is_action_released("shoot"):
+			_reverse_held = false
 		return
 	if event.is_action_pressed("shoot"):
-		if GlobalVariables.aim_mode:
-			is_aiming = true
-			_aim_alpha = 0.0
-			aim_dir = _compute_aim_dir(_render_position())
-		else:
-			is_charging = true
-		_charge_time = 0.0
+		_begin_hold()
 	elif event.is_action_released("shoot"):
+		if _hold_from_landing and _charge_time < HELD_LANDING_GRACE:
+			is_charging = false
+			_cancel_aim()
+			return
 		var charged := _charge_time >= CHARGED_HOLD_TIME
 		if is_aiming:
 			_cancel_aim()
@@ -321,10 +331,25 @@ func _unhandled_input(event: InputEvent) -> void:
 			shoot_yourself(charged)
 
 
-# Tap mid-flight: brake hard and slide back the other way.
+# The button is down on the rim: roll faster, or show the aim line.
+func _begin_hold(from_landing: bool = false) -> void:
+	_hold_from_landing = from_landing
+	_charge_time = 0.0
+	if GlobalVariables.aim_mode:
+		is_aiming = true
+		_aim_alpha = 0.0
+		aim_dir = _compute_aim_dir(_render_position())
+	else:
+		is_charging = true
+
+
+# Tap mid-flight: the coin is instantly heading back at full speed. The
+# weight of the turn is only visual (sparks, flash, dip, wobble, knock).
 func _reverse() -> void:
 	var heading := launch_dir * _fly_sign  # the way we were going
 	_fly_sign = -_fly_sign
+	_fly_speed = launch_speed * _fly_sign
+	_ghost_timer = 0.0  # an afterimage marks the spot where it turned
 	_spin *= -0.6
 	# Skid sparks spray on ahead, the coin flashes and dips onto the card,
 	# and the camera takes a knock in the old direction.
@@ -565,8 +590,7 @@ func _update_lift(delta: float) -> void:
 	_lift += _lift_vel * delta
 
 
-# Fading afterimages along the flight path, fainter as the coin slows (so
-# a reverse's turnaround leaves a gap, then the trail picks back up).
+# Fading afterimages along the flight path, fainter as the coin slows.
 func _update_ghosts(delta: float) -> void:
 	if state != State.THROUGH_CENTER or ghost_interval <= 0.0 or delta <= 0.0:
 		return
@@ -688,4 +712,13 @@ func apply_coin(coin: CoinType) -> void:
 	angular_speed *= coin.speed
 	launch_speed *= coin.speed
 	player_scale = coin.size  # also updates reveal_radius
+	_orbit_speed = angular_speed
+
+
+## Makes this coin bigger and faster than its own stats, for this scene only.
+func boost(size_factor: float, speed_factor: float) -> void:
+	player_scale *= size_factor
+	angular_speed *= speed_factor
+	launch_speed *= speed_factor
+	launch_acceleration *= speed_factor
 	_orbit_speed = angular_speed

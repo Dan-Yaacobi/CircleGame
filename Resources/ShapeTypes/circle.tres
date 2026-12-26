@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShapeType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/shape_type.gd" id="1_type"]
+[ext_resource type="Resource" path="res://Resources/Shapes/circle.tres" id="2_shape"]
+
+[resource]
+script = ExtResource("1_type")
+id = &"circle"
+display_name = "Circle"
+shape = ExtResource("2_shape")
+radius = 400.0

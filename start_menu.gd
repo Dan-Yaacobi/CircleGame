@@ -1,8 +1,11 @@
 extends Control
 
-## Coin select: flip through the coins, see their stats, pick one.
+## Coin select: flip through the coins, see their stats, pick one or unlock
+## it with gold.
 
 @export var coins: Array[CoinType] = []
+
+const GOLD_ICON: Texture2D = preload("res://Assets/Menu/MoneyCoin.png")
 
 # Stat ranges the bars are drawn against (min..max → empty..full).
 const SPEED_RANGE := Vector2(0.5, 1.5)
@@ -11,7 +14,6 @@ const LUCK_RANGE := Vector2(0.0, 4.0)
 
 @onready var coin_rect: TextureRect = $Center/VBox/Picker/Coin
 @onready var name_label: Label = $Center/VBox/Name
-@onready var description_label: Label = $Center/VBox/Description
 @onready var speed_bar: ProgressBar = $Center/VBox/Stats/SpeedBar
 @onready var size_bar: ProgressBar = $Center/VBox/Stats/SizeBar
 @onready var luck_bar: ProgressBar = $Center/VBox/Stats/LuckBar
@@ -19,6 +21,7 @@ const LUCK_RANGE := Vector2(0.0, 4.0)
 @onready var next_button: Button = $Center/VBox/Picker/NextButton
 @onready var choose_button: Button = $Center/VBox/ChooseButton
 @onready var aim_toggle: CheckButton = $Center/VBox/AimToggle
+@onready var gold_label: Label = $Gold/Amount
 
 var index: int = 0
 
@@ -30,29 +33,7 @@ func _ready() -> void:
 	choose_button.pressed.connect(_on_choose_button_pressed)
 	aim_toggle.button_pressed = GlobalVariables.aim_mode
 	aim_toggle.toggled.connect(GlobalVariables.set_aim_mode)
-	for button: BaseButton in [prev_button, next_button, choose_button]:
-		_add_bounce(button)
 	_show_coin(false)
-
-
-# Buttons swell a little on hover and squish when pressed.
-func _add_bounce(button: BaseButton) -> void:
-	button.mouse_entered.connect(_bounce.bind(button, 1.08))
-	button.mouse_exited.connect(_bounce.bind(button, 1.0))
-	button.button_down.connect(_bounce.bind(button, 0.9))
-	button.button_up.connect(func():
-		_bounce(button, 1.08 if button.is_hovered() else 1.0))
-
-
-func _bounce(button: Control, to: float) -> void:
-	button.pivot_offset = button.size / 2.0
-	var old: Tween = button.get_meta("bounce_tween", null)
-	if old:
-		old.kill()
-	var tween := button.create_tween()
-	button.set_meta("bounce_tween", tween)
-	tween.tween_property(button, "scale", Vector2.ONE * to, 0.14) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -81,7 +62,7 @@ func _show_coin(animate: bool) -> void:
 	var coin := coins[index]
 	coin_rect.texture = coin.texture
 	name_label.text = coin.display_name
-	description_label.text = coin.description
+	_show_price()
 	_set_bar(speed_bar, coin.speed, SPEED_RANGE, animate)
 	_set_bar(size_bar, coin.size, SIZE_RANGE, animate)
 	_set_bar(luck_bar, coin.luck, LUCK_RANGE, animate)
@@ -89,6 +70,17 @@ func _show_coin(animate: bool) -> void:
 		coin_rect.scale = Vector2.ONE * 0.75
 		create_tween().tween_property(coin_rect, "scale", Vector2.ONE, 0.2) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+# A locked coin is a dark silhouette, and the button asks for its price.
+func _show_price() -> void:
+	var coin := coins[index]
+	var locked := not GlobalVariables.is_unlocked(coin)
+	gold_label.text = str(GlobalVariables.gold)
+	coin_rect.self_modulate = Color(0.12, 0.1, 0.16) if locked else Color.WHITE
+	choose_button.icon = GOLD_ICON if locked else null
+	choose_button.text = "%d" % coin.unlock_price if locked else "Play"
+	choose_button.disabled = locked and GlobalVariables.gold < coin.unlock_price
 
 
 func _set_bar(bar: ProgressBar, value: float, range_: Vector2, animate: bool) -> void:
@@ -102,7 +94,12 @@ func _set_bar(bar: ProgressBar, value: float, range_: Vector2, animate: bool) ->
 
 func _on_choose_button_pressed() -> void:
 	if not coins.is_empty():
+		if not GlobalVariables.is_unlocked(coins[index]):
+			if GlobalVariables.unlock_coin(coins[index]):
+				_show_coin(true)
+			return
 		GlobalVariables.current_coin = coins[index]
+	GlobalVariables.start_run()
 	# First time playing → walk through the tutorial card before the shop.
 	var next := GlobalVariables.SHOP_SCENE if GlobalVariables.tutorial_done else GlobalVariables.TUTORIAL_SCENE
 	get_tree().change_scene_to_file(next)

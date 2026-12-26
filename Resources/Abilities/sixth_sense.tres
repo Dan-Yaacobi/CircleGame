@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/ability_type.gd" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+id = &"sixth_sense"
+display_name = "Sixth Sense"
+description = "Shows you {x} skull{s} through the foil when a card starts."
+stat = 0
+rarity = 1
+percent = false
+weak = 1.0
+strong = 3.0
+per_level = 1.0
+maximum = 0.0

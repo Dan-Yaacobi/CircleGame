@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_card")
 display_name = "Tutorial"
-description = "Practice card"
 price = 0
-prize_min = 10
-prize_max = 10
+level = 1
 level_scene = "res://Scenes/Levels/Tutorial.tscn"

@@ -1,6 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://Scenes/prize_amount.tscn" id="20_amount"]
 [ext_resource type="Script" uid="uid://da40bhlvrpka3" path="res://Scripts/scratch_circle.gd" id="1_ysn8j"]
 [ext_resource type="Texture2D" uid="uid://crao27ycj27ir" path="res://Assets/Backgrounds/PirateBG.png" id="2_6ll4n"]
 [ext_resource type="PackedScene" path="res://Scenes/Shop/shop.tscn" id="3_8h4de"]
@@ -12,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://cuo1lj8ta6aqu" path="res://Scenes/Player.tscn" id="7_6jj8j"]
 [ext_resource type="Texture2D" path="res://Assets/Cards/FrameTutorial.png" id="card_frame_art"]
 [ext_resource type="Texture2D" path="res://Assets/Cards/UnderTutorial.png" id="card_under_art"]
+[ext_resource type="Resource" path="res://Resources/Prizes/cherry.tres" id="40_cherry"]
+[ext_resource type="Script" path="res://Scripts/pixel_box.gd" id="pixel_box"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
 shader = ExtResource("4_bdlbp")
@@ -26,28 +27,22 @@ shader_parameter/image_rotation = 0.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cover"]
 shader = ExtResource("6_rpty4")
 shader_parameter/cover_color = Color(0.55, 0.57, 0.62, 1)
-shader_parameter/edge_softness = 0.015
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_tut"]
+[sub_resource type="StyleBox" id="StyleBox_tut"]
+script = ExtResource("pixel_box")
 content_margin_left = 20.0
 content_margin_top = 12.0
 content_margin_right = 20.0
 content_margin_bottom = 14.0
 bg_color = Color(0.08, 0.06, 0.15, 0.9)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
 border_color = Color(0.95, 0.75, 0.35, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+corner = 5
 
 [node name="Tutorial" type="Node2D" unique_id=1433075271]
 script = ExtResource("1_ysn8j")
 curr_radius = 350.0
 max_shoots = -1
+generate_contents = false
 background_texture = ExtResource("card_under_art")
 card_frame_texture = ExtResource("card_frame_art")
 card_title = "Practice Card"
@@ -69,12 +64,12 @@ texture = ExtResource("card_under_art")
 
 [node name="Prizes" type="Node2D" parent="." unique_id=1571220427]
 
-[node name="PrizeAmount" parent="Prizes" unique_id=1999000111 instance=ExtResource("20_amount")]
-
 [node name="PrizeA" parent="Prizes" unique_id=511138707 instance=ExtResource("5_2h8qs")]
 position = Vector2(0, -190)
 scale = Vector2(2.5, 2.5)
-frame = 1
+type = ExtResource("40_cherry")
+value = 2
+frame = 3
 size = Vector2(2.5, 2.5)
 glow_color = Color(1, 1, 1, 1)
 reveal_percentage = 0.6
@@ -82,7 +77,9 @@ reveal_percentage = 0.6
 [node name="PrizeB" parent="Prizes" unique_id=1504527797 instance=ExtResource("5_2h8qs")]
 position = Vector2(165, 95)
 scale = Vector2(2.5, 2.5)
-frame = 1
+type = ExtResource("40_cherry")
+value = 2
+frame = 3
 size = Vector2(2.5, 2.5)
 glow_color = Color(1, 1, 1, 1)
 reveal_percentage = 0.6
@@ -90,7 +87,9 @@ reveal_percentage = 0.6
 [node name="PrizeC" parent="Prizes" unique_id=876185050 instance=ExtResource("5_2h8qs")]
 position = Vector2(-165, 95)
 scale = Vector2(2.5, 2.5)
-frame = 1
+type = ExtResource("40_cherry")
+value = 1
+frame = 3
 size = Vector2(2.5, 2.5)
 glow_color = Color(1, 1, 1, 1)
 reveal_percentage = 0.6
@@ -166,5 +165,5 @@ offset_bottom = 60.0
 grow_horizontal = 0
 focus_mode = 0
 theme_override_font_sizes/font_size = 31
-text = "Skip Tutorial"
+text = "Skip"
 

@@ -5,7 +5,12 @@ signal money_changed(new_amount: int)
 const STARTING_MONEY: int = 20
 const SHOP_SCENE: String = "res://Scenes/Shop/shop.tscn"
 const COIN_SELECT_SCENE: String = "res://Scenes/start_menu.tscn"
+const ABILITY_SHOP_SCENE: String = "res://Scenes/Shop/ability_shop.tscn"
+const ABILITY_SCRATCH_SCENE: String = "res://Scenes/ability_scratch.tscn"
+const BONUS_SCENE: String = "res://Scenes/bonus_card.tscn"
 const DEFAULT_COIN: CoinType = preload("res://Resources/Coins/penny.tres")
+const CARD_GENERATOR: CardGenerator = preload("res://Resources/card_generator.tres")
+const RUN_RULES: RunRules = preload("res://Resources/run_rules.tres")
 
 var money: int = STARTING_MONEY:
 	set(value):
@@ -16,12 +21,17 @@ var money: int = STARTING_MONEY:
 var current_coin: CoinType = DEFAULT_COIN
 
 # The card the player just bought — set by the shop, read by the level to
-# know how much a win pays out. Null when a level is run directly from the
-# editor, so levels still work standalone.
+# know which level to generate. Null when a level is run directly from the
+# editor, so levels still work standalone (they just don't pay).
 var current_card: CardType
-# The hidden prize rolled for current_card at purchase. Revealed by
-# scratching the prize badge on the card.
-var current_prize: int = 0
+var current_shape: ShapeType  # the shape it was rolled in
+
+# Kept between runs, and saved: gold cashed out of runs, and the coins it
+# unlocked (CoinType.id). Nothing else carries over.
+var gold: int = 0
+var unlocked_coins: Array[StringName] = []
+
+var run := RunState.new(RUN_RULES)
 
 
 const TUTORIAL_SCENE: String = "res://Scenes/Levels/Tutorial.tscn"
@@ -46,6 +56,7 @@ func _ready() -> void:
 	# imported as MSDF, which only stays sharp at every scale when sampled
 	# with Linear filtering, so switch every text node over as it appears.
 	get_tree().node_added.connect(_smooth_text)
+	get_tree().node_added.connect(_add_button_feedback)
 	_load()
 
 
@@ -53,6 +64,11 @@ func _smooth_text(node: Node) -> void:
 	if (node is Label or node is Button or node is RichTextLabel or node is LineEdit) \
 			and node.texture_filter == CanvasItem.TEXTURE_FILTER_PARENT_NODE:
 		node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+
+
+func _add_button_feedback(node: Node) -> void:
+	if node is BaseButton:
+		ButtonFx.add_feedback(node)
 
 
 func mark_tutorial_done() -> void:
@@ -70,6 +86,8 @@ func _load() -> void:
 	if cfg.load(SAVE_PATH) == OK:
 		tutorial_done = cfg.get_value("progress", "tutorial_done", false)
 		aim_mode = cfg.get_value("settings", "aim_mode", false)
+		gold = cfg.get_value("progress", "gold", cfg.get_value("progress", "bank", 0))  # "bank" in older saves
+		unlocked_coins.assign(cfg.get_value("progress", "coins", []))
 
 
 func _save() -> void:
@@ -77,6 +95,8 @@ func _save() -> void:
 	cfg.load(SAVE_PATH)  # keep any other keys
 	cfg.set_value("progress", "tutorial_done", tutorial_done)
 	cfg.set_value("settings", "aim_mode", aim_mode)
+	cfg.set_value("progress", "gold", gold)
+	cfg.set_value("progress", "coins", unlocked_coins)
 	cfg.save(SAVE_PATH)
 
 
@@ -100,10 +120,54 @@ func reset_money() -> void:
 	money = STARTING_MONEY
 
 
-func buy_card(card: CardType) -> bool:
-	if not spend(card.price):
+func buy_card(card: CardType, shape: ShapeType) -> bool:
+	if not spend(run.card_price(card)):
 		return false
 	current_card = card
-	var luck := current_coin.luck if current_coin else 0.0
-	current_prize = card.roll_prize(luck)
+	current_shape = shape
 	return true
+
+
+# --- Runs ------------------------------------------------------------------
+
+func start_run() -> void:
+	reset_money()
+	run.start(current_coin)
+
+
+## The gold that cashing out of the run now would give. The starting money doesn't
+## count, or quitting right away would be free money.
+func run_profit() -> int:
+	return maxi(money - STARTING_MONEY, 0)
+
+
+func cash_out_run() -> void:
+	gold += run_profit()
+	run.active = false
+	_save()
+
+
+func buy_ability(ability: AbilityType) -> bool:
+	if not run.can_buy_ability(ability, money) or not spend(run.ability_price(ability)):
+		return false
+	run.claim(ability)
+	return true
+
+
+# --- Coins -------------------------------------------------------------------
+
+func is_unlocked(coin: CoinType) -> bool:
+	return coin.unlock_price <= 0 or coin.id in unlocked_coins
+
+
+func unlock_coin(coin: CoinType) -> bool:
+	if is_unlocked(coin) or gold < coin.unlock_price:
+		return false
+	gold -= coin.unlock_price
+	unlocked_coins.append(coin.id)
+	_save()
+	return true
+
+
+func current_luck() -> float:
+	return current_coin.luck if current_coin else 0.0

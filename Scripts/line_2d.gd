@@ -2,7 +2,10 @@
 extends Line2D
 
 ## Draws the card's edge for whatever CardShape it's given (a circle if
-## none), and dents it in where the coin hits.
+## none), and dents it in where the coin hits. The line is drawn in square
+## pixels on the foil's grid instead of Line2D's own smooth stroke.
+
+const PIXEL := 4.0  # card px, `pixel_size` in scratch_cover.gdshader
 
 var radius: float = 100.0  # the card's size (see CardShape)
 var shape: CardShape
@@ -20,14 +23,13 @@ var shape: CardShape
 
 static var _default_shape := CircleCardShape.new()
 
+var _outline := PackedVector2Array()
 var _bend_u: float = 0.0  # where along the edge (CardShape parameter) the dent is
 var _bend_intensity: float = 0.0  # spring displacement, 1.0 = full dent, oscillates through 0
 var _bend_velocity: float = 0.0
 
 func _ready():
 	#width = 4.0
-	antialiased = true
-	closed = true
 	_update_outline()
 
 func _process(delta: float) -> void:
@@ -66,8 +68,22 @@ func _update_outline():
 		if bend != 0.0:
 			p -= p.normalized() * bend  # toward the card's center
 		pts.append(p)
-	closed = true
-	points = pts
+	_outline = pts
+	clear_points()  # nothing for Line2D itself to draw
+	queue_redraw()
+
+func _draw() -> void:
+	var thick := maxf(roundf(width / PIXEL), 1.0)
+	var last := Vector2.INF
+	for i in _outline.size():
+		var from := _outline[i]
+		var to := _outline[(i + 1) % _outline.size()]
+		var steps := ceili(from.distance_to(to) / (PIXEL * 0.5))
+		for n in steps:
+			var cell := (from.lerp(to, float(n) / steps) / PIXEL - Vector2.ONE * thick / 2.0).round()
+			if cell != last:
+				draw_rect(Rect2(cell * PIXEL, Vector2.ONE * thick * PIXEL), default_color)
+				last = cell
 
 func _bend_offset(u: float) -> float:
 	if absf(_bend_intensity) < 0.001:

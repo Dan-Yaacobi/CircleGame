@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RunRules" format=3]
+
+[ext_resource type="Script" path="res://Scripts/run_rules.gd" id="1_rules"]
+[ext_resource type="Script" path="res://Scripts/ability_type.gd" id="2_type"]
+[ext_resource type="Resource" path="res://Resources/Abilities/cherry_picker.tres" id="a_cherry_picker"]
+[ext_resource type="Resource" path="res://Resources/Abilities/sixth_sense.tres" id="a_sixth_sense"]
+[ext_resource type="Resource" path="res://Resources/Abilities/guardian.tres" id="a_guardian"]
+[ext_resource type="Resource" path="res://Resources/Abilities/aftershock.tres" id="a_aftershock"]
+[ext_resource type="Resource" path="res://Resources/Abilities/magnet.tres" id="a_magnet"]
+[ext_resource type="Resource" path="res://Resources/Abilities/big_bang.tres" id="a_big_bang"]
+[ext_resource type="Resource" path="res://Resources/Abilities/combo.tres" id="a_combo"]
+[ext_resource type="Resource" path="res://Resources/Abilities/time_warp.tres" id="a_time_warp"]
+[ext_resource type="Resource" path="res://Resources/Abilities/ghost_run.tres" id="a_ghost_run"]
+[ext_resource type="Resource" path="res://Resources/Abilities/wild_card.tres" id="a_wild_card"]
+[ext_resource type="Resource" path="res://Resources/Abilities/death_wish.tres" id="a_death_wish"]
+[ext_resource type="Resource" path="res://Resources/Abilities/snowball.tres" id="a_snowball"]
+[ext_resource type="Resource" path="res://Resources/Abilities/split.tres" id="a_split"]
+[ext_resource type="Resource" path="res://Resources/Abilities/rush_hour.tres" id="a_rush_hour"]
+[ext_resource type="Resource" path="res://Resources/Abilities/hot_streak.tres" id="a_hot_streak"]
+[ext_resource type="Script" path="res://Scripts/shape_type.gd" id="3_shape_type"]
+[ext_resource type="Resource" path="res://Resources/ShapeTypes/circle.tres" id="s_circle"]
+[ext_resource type="Resource" path="res://Resources/ShapeTypes/square.tres" id="s_square"]
+[ext_resource type="Resource" path="res://Resources/ShapeTypes/heart.tres" id="s_heart"]
+[ext_resource type="Resource" path="res://Resources/ShapeTypes/star.tres" id="s_star"]
+
+[resource]
+script = ExtResource("1_rules")
+shapes = Array[ExtResource("3_shape_type")]([ExtResource("s_circle"), ExtResource("s_square"), ExtResource("s_heart"), ExtResource("s_star")])
+abilities = Array[ExtResource("2_type")]([ExtResource("a_cherry_picker"), ExtResource("a_sixth_sense"), ExtResource("a_guardian"), ExtResource("a_aftershock"), ExtResource("a_magnet"), ExtResource("a_big_bang"), ExtResource("a_combo"), ExtResource("a_time_warp"), ExtResource("a_ghost_run"), ExtResource("a_wild_card"), ExtResource("a_death_wish"), ExtResource("a_snowball"), ExtResource("a_split"), ExtResource("a_rush_hour"), ExtResource("a_hot_streak")])

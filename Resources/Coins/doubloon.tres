@@ -5,8 +5,9 @@
 
 [resource]
 script = ExtResource("1_coin")
+id = &"doubloon"
 display_name = "Gold Doubloon"
-description = "Big, heavy, scratches wide."
+unlock_price = 100
 texture = ExtResource("2_tex")
 speed = 0.75
 size = 5.5

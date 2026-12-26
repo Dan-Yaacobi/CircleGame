@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/ability_type.gd" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+id = &"big_bang"
+display_name = "Big Bang"
+description = "Your first good find on each card sets off a blast {x} the size of the card, destroying any skulls in it."
+stat = 1
+rarity = 2
+percent = true
+weak = 0.35
+strong = 0.6
+per_level = 0.06
+maximum = 0.0

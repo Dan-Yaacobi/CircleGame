@@ -6,10 +6,8 @@
 [resource]
 script = ExtResource("1_card")
 display_name = "Heart"
-description = "6 prizes, 4 skulls"
 price = 12
-prize_min = 12
-prize_max = 55
+level = 4
 icon = ExtResource("2_icon")
 color = Color(1, 0.45, 0.6, 1)
 level_scene = "res://Scenes/Levels/HeartTest.tscn"

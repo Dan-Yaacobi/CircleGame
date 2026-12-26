@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/ability_type.gd" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+id = &"combo"
+display_name = "Combo"
+description = "Finds after the first in one flick pay +{x}."
+stat = 2
+rarity = 0
+percent = true
+weak = 0.25
+strong = 1.0
+per_level = 0.25
+maximum = 0.0

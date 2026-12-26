@@ -20,4 +20,4 @@ script = ExtResource("1_tbyut")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1736589678]
 position = Vector2(16, 16)
 texture = ExtResource("1_nnp7j")
-hframes = 3
+hframes = 6

@@ -1,26 +1,23 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/shop_card.gd" id="1_card"]
+[ext_resource type="Script" path="res://Scripts/pixel_box.gd" id="pixel_box"]
+[ext_resource type="Theme" path="res://Resources/menu_theme.tres" id="menu_theme"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+[sub_resource type="StyleBox" id="StyleBox_card"]
+script = ExtResource("pixel_box")
 content_margin_left = 10.0
 content_margin_top = 12.0
 content_margin_right = 10.0
 content_margin_bottom = 14.0
 bg_color = Color(0.1, 0.07, 0.16, 0.88)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
 border_color = Color(0.95, 0.75, 0.35, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+corner = 5
 
 [node name="ShopCard" type="PanelContainer"]
 custom_minimum_size = Vector2(170, 0)
 theme_override_styles/panel = SubResource("StyleBox_card")
+theme = ExtResource("menu_theme")
 script = ExtResource("1_card")
 
 [node name="VBox" type="VBoxContainer" parent="."]

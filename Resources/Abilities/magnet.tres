@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/ability_type.gd" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+id = &"magnet"
+display_name = "Magnet"
+description = "Good symbols drift toward your passing coin, up to {x} of the card's size."
+stat = 1
+rarity = 1
+percent = true
+weak = 0.1
+strong = 0.25
+per_level = 0.04
+maximum = 0.0
